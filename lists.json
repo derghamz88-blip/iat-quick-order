@@ -1,700 +1,569 @@
 {
- "_help": "Products for IAT Quick Order. Customers are NOT here any more: they come from Odoo (the Reference field = short name) through Firebase, behind the PIN. prefix = word after the quantity (kg, ctn, trays or empty); groups = Fresh / Next Day / Tender.",
- "products": [
+ "_help": "Products for IAT Quick Order, by family. Search finds the family (name or ar words), then you pick an option (and a size if it has sizes). product = text written in the message; prefix = word after the quantity (kg, ctn, trays or empty); unit = what the app shows; template + sizes = the size is put in {size}. groups = Fresh / Next Day / Tender. Customers come from Odoo (Reference) through Firebase, behind the PIN.",
+ "families": [
   {
-   "cat": "By kg",
    "name": "Chicken",
-   "prefix": "kg",
-   "label": "kg",
+   "ar": "دجاج فروج",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Chicken",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "Pieces",
+     "template": "whole chicken {size}",
+     "prefix": "",
+     "unit": "pcs",
+     "sizes": [
+      "800",
+      "900",
+      "1000",
+      "1100",
+      "1200",
+      "1300",
+      "1400",
+      "1500"
+     ]
+    },
+    {
+     "label": "Carton",
+     "template": "chicken {size}",
+     "prefix": "ctn",
+     "unit": "ctn",
+     "sizes": [
+      "800",
+      "900",
+      "1000",
+      "1100",
+      "1200",
+      "1300",
+      "1400",
+      "1500"
+     ]
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "By kg",
-   "name": "Liver",
-   "prefix": "kg",
-   "label": "kg",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "By kg",
    "name": "Breast",
-   "prefix": "kg",
-   "label": "kg",
+   "ar": "صدر",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Breast",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "500 tray",
+     "product": "Breast 500",
+     "prefix": "",
+     "unit": "trays"
+    },
+    {
+     "label": "with bone",
+     "product": "BREAST WITH BONE",
+     "prefix": "kg",
+     "unit": "kg"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "By kg",
    "name": "Whole Legs",
-   "prefix": "kg",
-   "label": "kg",
+   "ar": "افخاذ كاملة ارجل legs",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Whole Legs",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "500 tray",
+     "product": "Whole Legs 500",
+     "prefix": "",
+     "unit": "trays"
+    },
+    {
+     "label": "BL-SL",
+     "product": "Whole legs BL-SL",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "BL-SL 500",
+     "product": "Whole legs BL-SL 500",
+     "prefix": "",
+     "unit": "trays"
+    },
+    {
+     "label": "BL-SO",
+     "product": "Whole legs BL-SO",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "BL-SO 500",
+     "product": "Whole legs BL-SO 500",
+     "prefix": "",
+     "unit": "trays"
+    },
+    {
+     "label": "SL",
+     "product": "Whole legs SL",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "SL 500",
+     "product": "Whole legs SL 500",
+     "prefix": "",
+     "unit": "trays"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "By kg",
    "name": "Thigh",
-   "prefix": "kg",
-   "label": "kg",
+   "ar": "فخذ وراك",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Thigh",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "500 tray",
+     "product": "Thigh 500",
+     "prefix": "",
+     "unit": "trays"
+    },
+    {
+     "label": "BL-SL",
+     "product": "Thigh BL-SL",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "BL-SL 500",
+     "product": "Thigh BL-SL 500",
+     "prefix": "",
+     "unit": "trays"
+    },
+    {
+     "label": "BL-SO",
+     "product": "Thigh BL-SO",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "BL-SO 500",
+     "product": "Thigh BL-SO 500",
+     "prefix": "",
+     "unit": "trays"
+    },
+    {
+     "label": "SL",
+     "product": "Thigh SL",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "SL 500",
+     "product": "Thigh SL 500",
+     "prefix": "",
+     "unit": "trays"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "By kg",
-   "name": "Drum",
-   "prefix": "kg",
-   "label": "kg",
+   "name": "Drumsticks",
+   "ar": "دبوس drum",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Drum",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "500 tray",
+     "product": "Drum 500",
+     "prefix": "",
+     "unit": "trays"
+    },
+    {
+     "label": "SL 500",
+     "product": "DRUM SL 500",
+     "prefix": "",
+     "unit": "trays"
+    },
+    {
+     "label": "BL/SL 500",
+     "product": "Drum Bl/Sl 500",
+     "prefix": "",
+     "unit": "trays"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "By kg",
    "name": "Wings",
-   "prefix": "kg",
-   "label": "kg",
+   "ar": "جناح اجنحة",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Wings",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "500 tray",
+     "product": "Wings 500",
+     "prefix": "",
+     "unit": "trays"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "By kg",
-   "name": "BREAST WITH BONE",
-   "prefix": "kg",
-   "label": "kg",
+   "name": "Liver",
+   "ar": "كبدة",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Liver",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "500 tray",
+     "product": "Liver 500",
+     "prefix": "",
+     "unit": "trays"
+    },
+    {
+     "label": "400 tray",
+     "product": "Liver 400",
+     "prefix": "",
+     "unit": "trays"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "By kg",
-   "name": "Chicken BLW Wings",
-   "prefix": "kg",
-   "label": "kg",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "By kg",
-   "name": "Thigh BL-SL",
-   "prefix": "kg",
-   "label": "kg",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "By kg",
-   "name": "Thigh BL-SO",
-   "prefix": "kg",
-   "label": "kg",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "By kg",
-   "name": "Thigh SL",
-   "prefix": "kg",
-   "label": "kg",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "By kg",
-   "name": "Whole legs BL-SL",
-   "prefix": "kg",
-   "label": "kg",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "By kg",
-   "name": "Whole legs BL-SO",
-   "prefix": "kg",
-   "label": "kg",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "By kg",
-   "name": "Whole legs SL",
-   "prefix": "kg",
-   "label": "kg",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "By kg",
-   "name": "Heart",
-   "prefix": "kg",
-   "label": "kg",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "By kg",
    "name": "Gizzard",
-   "prefix": "kg",
-   "label": "kg",
+   "ar": "قوانص",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Gizzard",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "500 tray",
+     "product": "Gizzard 500",
+     "prefix": "",
+     "unit": "trays"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "By kg",
-   "name": "Tail",
-   "prefix": "kg",
-   "label": "kg",
+   "name": "Heart",
+   "ar": "قلوب",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Heart",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "500 tray",
+     "product": "Heart 500",
+     "prefix": "",
+     "unit": "trays"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "By kg",
    "name": "Minced",
-   "prefix": "kg",
-   "label": "kg",
+   "ar": "مفروم mince",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Minced",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "500 tray",
+     "product": "Minced 500",
+     "prefix": "",
+     "unit": "trays"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "By kg",
    "name": "Bone",
-   "prefix": "kg",
-   "label": "kg",
+   "ar": "عظم",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Bone",
+     "prefix": "kg",
+     "unit": "kg"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "By kg",
-   "name": "Kashra",
-   "prefix": "kg",
-   "label": "kg",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "By kg",
-   "name": "Neck",
-   "prefix": "kg",
-   "label": "kg",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "By kg",
    "name": "Skin",
-   "prefix": "kg",
-   "label": "kg",
+   "ar": "جلد",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Skin",
+     "prefix": "kg",
+     "unit": "kg"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "By kg",
-   "name": "Mix Chicken",
-   "prefix": "kg",
-   "label": "kg",
+   "name": "Neck",
+   "ar": "رقبة",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Neck",
+     "prefix": "kg",
+     "unit": "kg"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "By kg",
-   "name": "Chicken shawarma",
-   "prefix": "kg",
-   "label": "kg",
+   "name": "Kashra",
+   "ar": "قشرة",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Kashra",
+     "prefix": "kg",
+     "unit": "kg"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "By kg",
+   "name": "Tail",
+   "ar": "ذيل",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Tail",
+     "prefix": "kg",
+     "unit": "kg"
+    }
+   ],
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
    "name": "Drumette",
-   "prefix": "kg",
-   "label": "kg",
+   "ar": "",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Drumette",
+     "prefix": "kg",
+     "unit": "kg"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "Whole chicken (pcs)",
-   "name": "whole chicken 800",
-   "prefix": "",
-   "label": "pcs",
+   "name": "Mix Chicken",
+   "ar": "مكس",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Mix Chicken",
+     "prefix": "kg",
+     "unit": "kg"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "Whole chicken (pcs)",
-   "name": "whole chicken 900",
-   "prefix": "",
-   "label": "pcs",
+   "name": "Chicken BLW Wings",
+   "ar": "",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Chicken BLW Wings",
+     "prefix": "kg",
+     "unit": "kg"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "Whole chicken (pcs)",
-   "name": "whole chicken 1000",
-   "prefix": "",
-   "label": "pcs",
+   "name": "Chicken shawarma",
+   "ar": "شاورما",
+   "options": [
+    {
+     "label": "kg",
+     "product": "Chicken shawarma",
+     "prefix": "kg",
+     "unit": "kg"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "Whole chicken (pcs)",
-   "name": "whole chicken 1100",
-   "prefix": "",
-   "label": "pcs",
+   "name": "Frozen",
+   "ar": "مجمد فروزن FF",
+   "options": [
+    {
+     "label": "Whole chicken",
+     "product": "Whole Chicken Frozen",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "Breast",
+     "product": "Breast Frozen",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "Legs 500",
+     "product": "Whole Legs 500 FF",
+     "prefix": "",
+     "unit": "trays"
+    },
+    {
+     "label": "Thigh 500",
+     "product": "Thigh 500 FF",
+     "prefix": "",
+     "unit": "trays"
+    },
+    {
+     "label": "Drum 500",
+     "product": "Drum 500 FF",
+     "prefix": "",
+     "unit": "trays"
+    },
+    {
+     "label": "Wings 500",
+     "product": "Wings 500 FF",
+     "prefix": "",
+     "unit": "trays"
+    }
+   ],
    "groups": [
     "Fresh",
     "Next Day"
    ]
   },
   {
-   "cat": "Whole chicken (pcs)",
-   "name": "whole chicken 1200",
-   "prefix": "",
-   "label": "pcs",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "Whole chicken (pcs)",
-   "name": "whole chicken 1300",
-   "prefix": "",
-   "label": "pcs",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "Whole chicken (pcs)",
-   "name": "whole chicken 1400",
-   "prefix": "",
-   "label": "pcs",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "Whole chicken (pcs)",
-   "name": "whole chicken 1500",
-   "prefix": "",
-   "label": "pcs",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "Cartons",
-   "name": "chicken 800",
-   "prefix": "ctn",
-   "label": "ctn",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "Cartons",
-   "name": "chicken 900",
-   "prefix": "ctn",
-   "label": "ctn",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "Cartons",
-   "name": "chicken 1000",
-   "prefix": "ctn",
-   "label": "ctn",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "Cartons",
-   "name": "chicken 1100",
-   "prefix": "ctn",
-   "label": "ctn",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "Cartons",
-   "name": "chicken 1200",
-   "prefix": "ctn",
-   "label": "ctn",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "Cartons",
-   "name": "chicken 1300",
-   "prefix": "ctn",
-   "label": "ctn",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "Cartons",
-   "name": "chicken 1400",
-   "prefix": "ctn",
-   "label": "ctn",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "Cartons",
-   "name": "chicken 1500",
-   "prefix": "ctn",
-   "label": "ctn",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Liver 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Breast 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Whole Legs 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Thigh 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Drum 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Wings 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Thigh BL-SL 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Thigh BL-SO 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Thigh SL 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Whole legs BL-SL 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Whole legs BL-SO 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Whole legs SL 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Heart 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Gizzard 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Whole Legs 500 FF",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Thigh 500 FF",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Drum 500 FF",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Wings 500 FF",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "DRUM SL 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Minced 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Drum Bl/Sl 500",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "500 g trays",
-   "name": "Liver 400",
-   "prefix": "",
-   "label": "trays",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "Frozen",
-   "name": "Whole Chicken Frozen",
-   "prefix": "kg",
-   "label": "kg",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "Frozen",
-   "name": "Breast Frozen",
-   "prefix": "kg",
-   "label": "kg",
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
-   "cat": "Tender",
-   "name": "tender breast",
-   "prefix": "kg",
-   "label": "kg",
+   "name": "Tender breast",
+   "ar": "تندر",
    "groups": [
     "Tender"
-   ]
-  },
-  {
-   "cat": "Tender",
-   "name": "tender breast 400",
-   "prefix": "trays",
-   "label": "trays",
-   "groups": [
-    "Tender"
-   ]
-  },
-  {
-   "cat": "Tender",
-   "name": "tender breast 450",
-   "prefix": "trays",
-   "label": "trays",
-   "groups": [
-    "Tender"
-   ]
-  },
-  {
-   "cat": "Tender",
-   "name": "tender breast 500",
-   "prefix": "trays",
-   "label": "trays",
-   "groups": [
-    "Tender"
+   ],
+   "options": [
+    {
+     "label": "kg",
+     "product": "tender breast",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "400 tray",
+     "product": "tender breast 400",
+     "prefix": "trays",
+     "unit": "trays"
+    },
+    {
+     "label": "450 tray",
+     "product": "tender breast 450",
+     "prefix": "trays",
+     "unit": "trays"
+    },
+    {
+     "label": "500 tray",
+     "product": "tender breast 500",
+     "prefix": "trays",
+     "unit": "trays"
+    }
    ]
   }
  ]
