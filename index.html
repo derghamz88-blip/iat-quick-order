@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b12">
+<title>IAT Quick Order</title>
+<style>
+:root{--bg:#080b12;--s1:#0e1220;--s2:#141927;--s3:#1a2035;--b1:#1e2540;--b2:#283060;
+--blue:#4d7cfe;--teal:#2dd4bf;--amber:#fbbf24;--red:#f87171;--green:#25d366;
+--txt:#e2e8f8;--muted:#6b789c;--r:8px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--txt);font:14px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif}
+body{padding-bottom:62px}
+button{font:inherit;color:inherit;cursor:pointer}
+input,textarea{font:inherit;color:var(--txt);background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);padding:7px 9px;width:100%}
+input:focus,textarea:focus{outline:none;border-color:var(--blue)}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:6;background:var(--s1);border-bottom:1px solid var(--b1);padding:6px 8px;display:flex;gap:6px;align-items:center}
+.top h1{font-size:13px;font-weight:800;color:var(--teal);white-space:nowrap}
+.seg{display:flex;flex:1;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);overflow:hidden}
+.seg button{flex:1;border:0;background:none;padding:6px 2px;font-size:12px;font-weight:700;color:var(--muted)}
+.seg button.on{background:var(--blue);color:#fff}
+.hinfo{border:0;background:none;color:var(--muted);font-size:10px;line-height:1.1;text-align:right;white-space:nowrap}
+
+.wrap{padding:6px 8px;max-width:680px;margin:0 auto}
+.row{display:flex;gap:6px;align-items:center}
+.lbl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:8px 0 3px}
+
+/* customer */
+.cust{position:relative;flex:1}
+.cpick{display:flex;align-items:center;gap:6px;background:#0f2a2a;border:1px solid var(--teal);border-radius:var(--r);padding:6px 8px;font-weight:700;color:var(--teal)}
+.cpick span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cpick button{border:0;background:none;color:var(--muted);font-size:16px;line-height:1;padding:0 2px}
+.drop{position:absolute;left:0;right:0;top:100%;margin-top:2px;background:var(--s2);border:1px solid var(--b2);border-radius:var(--r);max-height:50vh;overflow:auto;z-index:8;box-shadow:0 8px 24px #000a}
+.drop button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--b1);background:none;padding:8px 9px}
+.drop button small{display:block;color:var(--muted);font-size:11px}
+.drop .sub{padding:8px 9px;color:var(--muted);font-size:12px}
+#po{width:96px;flex:none}
+
+/* products */
+.psearch{margin-top:6px}
+.cat{font-size:10px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.06em;padding:7px 2px 2px}
+.prod{display:flex;align-items:center;gap:4px;padding:2px 0;border-bottom:1px solid var(--s3)}
+.prod .nm{flex:1;min-width:0;padding:4px 2px;font-size:13px}
+.prod .nm small{color:var(--muted);font-size:10px}
+.prod .ex{font-size:11px;color:var(--teal)}
+.prod.has .nm{color:var(--teal);font-weight:700}
+.qb{width:32px;height:30px;border-radius:6px;border:1px solid var(--b1);background:var(--s2);font-size:17px;font-weight:700;color:var(--blue)}
+.qi{width:52px;height:30px;text-align:center;padding:2px;font-weight:700}
+.prod.has .qi{border-color:var(--teal);color:var(--teal)}
+details{margin-top:6px;background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:6px 8px}
+summary{font-size:12px;color:var(--muted);font-weight:700}
+details textarea{margin-top:5px}
+.hint{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* orders list */
+.olist{margin-top:3px}
+.ocard{background:var(--s1);border:1px solid var(--b1);border-left:3px solid var(--blue);border-radius:var(--r);padding:6px 8px;margin-bottom:5px}
+.ocard.sent{border-left-color:var(--green);opacity:.65}
+.ohead{display:flex;align-items:center;gap:6px}
+.ohead b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.tag{font-size:10px;font-weight:800;padding:2px 5px;border-radius:4px;background:var(--s3);color:var(--amber)}
+.ocard .ol{font-size:11.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{border:1px solid var(--b1);background:var(--s2);border-radius:6px;padding:3px 7px;font-size:11px;font-weight:700}
+.ib.del{color:var(--red)}.ib.go{color:var(--green)}
+.empty{color:var(--muted);font-size:12px;padding:4px 2px}
+
+/* bottom bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--s1);border-top:1px solid var(--b1);padding:7px 8px calc(7px + env(safe-area-inset-bottom));display:flex;gap:6px}
+.bar button{border-radius:var(--r);padding:11px 8px;font-weight:800;font-size:13px;border:1px solid var(--b1);background:var(--s2)}
+.bar .add{flex:1;background:var(--blue);border-color:var(--blue);color:#fff}
+.bar .send{flex:1;background:var(--green);border-color:var(--green);color:#062b15}
+.bar button:disabled{opacity:.35}
+#clearBtn.armed{background:var(--red);color:#fff}
+
+/* sending sheet + pin */
+.sheet{position:fixed;inset:0;background:#000b;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sbox{background:var(--s1);border:1px solid var(--b2);border-radius:14px 14px 0 0;width:100%;max-width:520px;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+.sbox h2{font-size:15px;margin-bottom:2px}
+.sbox .meta{color:var(--muted);font-size:12px;margin-bottom:8px}
+.sbox pre{white-space:pre-wrap;font:12.5px/1.35 system-ui,sans-serif;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);padding:8px;max-height:38vh;overflow:auto;margin-bottom:10px}
+.sbox .big{width:100%;padding:13px;border-radius:10px;border:0;background:var(--green);color:#062b15;font-weight:800;font-size:15px}
+.sbox .row button{flex:1;padding:9px;border-radius:8px;border:1px solid var(--b1);background:var(--s2);font-weight:700;font-size:12px;margin-top:6px}
+#pinBox{align-items:center}
+#pinBox .sbox{border-radius:14px;margin:16px;text-align:center}
+#pinIn{text-align:center;font-size:22px;letter-spacing:.3em;margin:8px 0 10px}
+.pinmsg{color:var(--red);min-height:1.2em;margin-top:8px;font-size:13px}
+#toast{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);background:var(--s3);border:1px solid var(--b2);color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>IAT QO</h1>
+  <div class="seg" id="groups"></div>
+  <button id="listInfo" class="hinfo" title="Change PIN"></button>
+</div>
+
+<div class="wrap">
+  <div class="row">
+    <div class="cust">
+      <div id="custPicked" class="cpick" hidden><span id="custName"></span><button id="custChange" aria-label="Change customer">✕</button></div>
+      <input id="custSearch" placeholder="Customer…" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div id="custList" class="drop" hidden></div>
+    </div>
+    <input id="po" placeholder="PO" autocomplete="off">
+  </div>
+
+  <div class="lbl" id="olistLbl" hidden>Orders to send</div>
+  <div id="olist" class="olist"></div>
+
+  <input id="prodSearch" class="psearch" placeholder="Search product…" autocomplete="off" spellcheck="false">
+  <div id="prodList"></div>
+
+  <details id="moreBox">
+    <summary>➕ Other items / note</summary>
+    <textarea id="other" rows="2" placeholder="Other items, one per line (e.g. 5 kg breast big size)"></textarea>
+    <textarea id="note" rows="2" placeholder="Note (e.g. Company pick up, Vacuum bags 2 kg / pack)"></textarea>
+    <div class="hint">Tap a product name to add a detail to its line, like "in tray".</div>
+  </details>
+
+</div>
+
+<div class="bar">
+  <button id="clearBtn">Clear</button>
+  <button id="addBtn" class="add">＋ Add order</button>
+  <button id="sendBtn" class="send">Send</button>
+</div>
+
+<div id="sendSheet" class="sheet" hidden>
+  <div class="sbox">
+    <h2 id="sTitle"></h2>
+    <div class="meta" id="sMeta"></div>
+    <pre id="sMsg"></pre>
+    <button id="sGo" class="big">Open WhatsApp</button>
+    <div class="row"><button id="sBack">◀ Back</button><button id="sSkip">Skip ▶</button><button id="sClose">Close</button></div>
+  </div>
+</div>
+
+<div id="pinBox" class="sheet" hidden>
+  <div class="sbox">
+    <h2>IAT Quick Order</h2>
+    <div class="meta">Enter the PIN you got from the office.</div>
+    <input id="pinIn" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN">
+    <button id="pinGo" class="big">Open</button>
+    <div id="pinMsg" class="pinmsg"></div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const FS_DOC='https://firestore.googleapis.com/v1/projects/iat-wa-orders/databases/(default)/documents/qo/';
+const SAMPLE={"products":[{"cat":"By kg","name":"Chicken","prefix":"kg","label":"kg","groups":["Fresh","Next Day"]},{"cat":"Tender","name":"tender breast","prefix":"kg","label":"kg","groups":["Tender"]}]};
+const GROUPS=["Fresh","Next Day","Tender"];
+const $=id=>document.getElementById(id);
+function load(k){try{return JSON.parse(localStorage.getItem('iatq_'+k))}catch(e){return null}}
+function save(k,v){try{localStorage.setItem('iatq_'+k,JSON.stringify(v))}catch(e){}}
+const norm=s=>(s||'').toString().normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^a-z0-9؀-ۿ]+/g,'');
+const inGroup=(item,g)=>!item.groups||!item.groups.length||item.groups.includes(g);
+const fmt=n=>(Math.round(n*1000)/1000).toString();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200);}
+
+let LISTS={customers:load('customers')||[],products:(load('lists')||SAMPLE).products};
+const blank=g=>({group:g||load('group')||'Next Day',customer:null,qty:{},extra:{},other:'',po:'',note:''});
+let state=Object.assign(blank(),load('draft')||{});
+let orders=load('orders')||[];          // [{...order, sent:bool}]
+let editing=null;                       // index of the order being edited (it is taken out of the list while edited)
+function persist(){save('draft',state);save('group',state.group);save('orders',orders);}
+
+/* ---------- message of one order (same form as the WhatsApp groups) ---------- */
+function linesOf(o){
+  return LISTS.products.filter(p=>o.qty[p.name]&&inGroup(p,o.group)).map(p=>{
+    let l=[fmt(o.qty[p.name]),p.prefix,p.name].filter(Boolean).join(' ');
+    if(o.extra&&o.extra[p.name]) l+=' ( '+o.extra[p.name]+' )';
+    return l;
+  }).concat((o.other||'').split('\n').map(s=>s.trim()).filter(Boolean));
+}
+function messageOf(o){
+  const po=(o.po||'').trim(),L=[o.customer+(po?' (PO '+po+')':''),'',...linesOf(o)];
+  if((o.note||'').trim()){L.push('');L.push(o.note.trim());}
+  return L.join('\n');
+}
+const ready=o=>o.customer&&linesOf(o).length;
+
+/* ---------- groups ---------- */
+function renderGroups(){
+  $('groups').innerHTML='';
+  GROUPS.forEach(g=>{
+    const b=document.createElement('button');b.className=g===state.group?'on':'';b.textContent=g;
+    b.onclick=()=>{
+      state.group=g;let dropped=0;
+      Object.keys(state.qty).forEach(n=>{const p=LISTS.products.find(x=>x.name===n);if(!p||!inGroup(p,g)){delete state.qty[n];dropped++;}});
+      if(dropped) toast(dropped+' item(s) removed: not in '+g);
+      persist();renderAll();
+    };
+    $('groups').appendChild(b);
+  });
+}
+
+/* ---------- customers ---------- */
+const toks=q=>q.toLowerCase().split(/\s+/).map(norm).filter(Boolean);
+function tokScore(names,tk){
+  let best=-1,hit=null;
+  names.forEach((n,i)=>{const nn=norm(n);if(!tk.every(t=>nn.includes(t)))return;
+    const s=(nn.startsWith(tk[0])?0:1)+(i?0.5:0);if(best<0||s<best){best=s;hit=i?n:null;}});
+  return {best,hit};
+}
+function custMatches(q){
+  const tk=toks(q),out=[];
+  for(const c of LISTS.customers){const {best,hit}=tokScore([c.name,...(c.aliases||[])],tk);if(best>=0)out.push({c,score:best,alias:hit});}
+  return out.sort((a,b)=>a.score-b.score||a.c.name.localeCompare(b.c.name)).slice(0,30);
+}
+function pickCustomer(name){
+  state.customer=name;
+  const rec=(load('recent')||[]).filter(n=>n!==name);rec.unshift(name);save('recent',rec.slice(0,8));
+  $('custSearch').value='';$('custList').hidden=true;persist();renderAll();
+}
+function renderCustomers(){
+  const picked=!!state.customer;
+  $('custPicked').hidden=!picked;$('custSearch').hidden=picked;
+  if(picked){$('custName').textContent=state.customer;$('custList').hidden=true;}
+}
+function renderDrop(){
+  const box=$('custList'),q=$('custSearch').value.trim();box.innerHTML='';
+  let rows;
+  if(!toks(q).length){
+    const rec=(load('recent')||[]).filter(n=>LISTS.customers.some(c=>c.name===n));
+    if(!rec.length){box.hidden=true;return;}
+    box.insertAdjacentHTML('beforeend','<div class="sub">Recent</div>');rows=rec.map(n=>({c:{name:n}}));
+  }else{
+    rows=custMatches(q);
+    if(!rows.length){box.innerHTML='<div class="sub">'+(LISTS.customers.length?'No customer found - ask the office to add it in Odoo.':'No customer list yet - check the PIN / internet.')+'</div>';box.hidden=false;return;}
+  }
+  rows.forEach(r=>{const b=document.createElement('button');b.textContent=r.c.name;
+    if(r.alias)b.insertAdjacentHTML('beforeend','<small>also: '+esc(r.alias)+'</small>');
+    b.onmousedown=e=>e.preventDefault();b.onclick=()=>pickCustomer(r.c.name);box.appendChild(b);});
+  box.hidden=false;
+}
+
+/* ---------- products ---------- */
+function setQty(name,v){
+  v=Math.max(0,Math.round((+v||0)*1000)/1000);
+  if(v>0)state.qty[name]=v;else{delete state.qty[name];delete state.extra[name];}
+  persist();renderBar();
+}
+function renderProducts(){
+  const tk=toks($('prodSearch').value),box=$('prodList');box.innerHTML='';
+  const list=LISTS.products.filter(p=>inGroup(p,state.group)&&(!tk.length||tokScore([p.name,...(p.aliases||[])],tk).best>=0));
+  if(!list.length){box.innerHTML='<div class="empty">No product found</div>';return;}
+  let last=null;
+  list.forEach(p=>{
+    if(p.cat&&p.cat!==last){last=p.cat;box.insertAdjacentHTML('beforeend','<div class="cat">'+esc(p.cat)+'</div>');}
+    const step=+p.step||1,row=document.createElement('div');row.className='prod'+(state.qty[p.name]?' has':'');
+    row.innerHTML='<div class="nm"></div><button class="qb">−</button><input class="qi" inputmode="decimal" placeholder="0"><button class="qb">+</button>';
+    const nm=row.querySelector('.nm');nm.textContent=p.name;
+    const lab=p.label||p.prefix;if(lab)nm.insertAdjacentHTML('beforeend',' <small>'+esc(lab)+'</small>');
+    if(state.extra[p.name])nm.insertAdjacentHTML('beforeend','<div class="ex">( '+esc(state.extra[p.name])+' )</div>');
+    nm.onclick=()=>{
+      if(!state.qty[p.name]){toast('Add a quantity first');return;}
+      const v=prompt('Add to this line (e.g. in tray, without neck, big size)',state.extra[p.name]||'');
+      if(v===null)return;if(v.trim())state.extra[p.name]=v.trim();else delete state.extra[p.name];
+      persist();renderProducts();
+    };
+    const [mi,pl]=row.querySelectorAll('.qb'),inp=row.querySelector('.qi');
+    inp.value=state.qty[p.name]?fmt(state.qty[p.name]):'';
+    const upd=v=>{setQty(p.name,v);inp.value=state.qty[p.name]?fmt(state.qty[p.name]):'';row.classList.toggle('has',!!state.qty[p.name]);};
+    mi.onclick=()=>upd((state.qty[p.name]||0)-step);pl.onclick=()=>upd((state.qty[p.name]||0)+step);
+    inp.oninput=()=>{setQty(p.name,inp.value.replace(',','.'));row.classList.toggle('has',!!state.qty[p.name]);};
+    inp.onfocus=()=>inp.select();
+    box.appendChild(row);
+  });
+}
+
+/* ---------- the list of orders ---------- */
+function renderOrders(){
+  const box=$('olist');box.innerHTML='';
+  $('olistLbl').textContent=orders.length?'Orders to send ('+orders.filter(o=>!o.sent).length+' of '+orders.length+')':'Orders to send';
+  $('olistLbl').hidden=!orders.length;
+  if(!orders.length)return;
+  orders.forEach((o,i)=>{
+    const c=document.createElement('div');c.className='ocard'+(o.sent?' sent':'');
+    c.innerHTML='<div class="ohead"><span class="tag">'+esc(o.group)+'</span><b>'+esc(o.customer)+(o.po?' · PO '+esc(o.po):'')+'</b>'
+      +(o.sent?'<span class="tag" style="color:var(--green)">sent ✓</span>':'')
+      +'<button class="ib go">Send</button><button class="ib">Edit</button><button class="ib del">✕</button></div>'
+      +'<div class="ol">'+esc(linesOf(o).join(' · '))+(o.note?' · '+esc(o.note):'')+'</div>';
+    const [go,ed,del]=c.querySelectorAll('button');
+    go.onclick=()=>openSender([i]);
+    ed.onclick=()=>{
+      if(state.customer&&linesOf(state).length&&!confirm('The order you are writing now is not added yet. Replace it?'))return;
+      state=Object.assign(blank(o.group),JSON.parse(JSON.stringify(o)));delete state.sent;
+      orders.splice(i,1);editing=i;persist();renderAll();window.scrollTo({top:0});toast('Editing - press ＋ Add order to put it back');
+    };
+    del.onclick=()=>{if(confirm('Remove the order of '+o.customer+'?')){orders.splice(i,1);persist();renderOrders();renderBar();}};
+    box.appendChild(c);
+  });
+}
+function addOrder(){
+  if(!state.customer){toast('Pick a customer');return false;}
+  if(!linesOf(state).length){toast('Add at least one product');return false;}
+  const o=JSON.parse(JSON.stringify(state));o.sent=false;
+  if(editing!==null&&editing<=orders.length){orders.splice(editing,0,o);}else orders.push(o);
+  editing=null;state=blank(state.group);$('other').value=$('note').value=$('po').value='';$('prodSearch').value='';$('moreBox').open=false;
+  persist();renderAll();window.scrollTo({top:0});toast(o.customer+' added ('+orders.length+')');
+  return true;
+}
+
+/* ---------- sending: one WhatsApp message per order, one after the other ---------- */
+let queue=[],qpos=0,opened=false;
+function openSender(idx){
+  queue=idx;qpos=0;opened=false;
+  if(!queue.length){toast('Nothing to send');return;}
+  $('sendSheet').hidden=false;showStep();
+}
+function showStep(){
+  if(qpos>=queue.length){
+    $('sendSheet').hidden=true;
+    const left=orders.filter(o=>!o.sent).length;
+    if(!left&&orders.length&&confirm('All orders were sent. Clear the list?')){orders=[];persist();}
+    renderOrders();renderBar();return;
+  }
+  const o=orders[queue[qpos]];
+  $('sTitle').textContent=(queue.length>1?'Order '+(qpos+1)+' of '+queue.length+' · ':'')+o.customer;
+  $('sMeta').textContent='Send it to the '+o.group+' group'+(o.sent?' (already sent once)':'');
+  $('sMsg').textContent=messageOf(o);
+  $('sGo').textContent=opened?'Open WhatsApp again':'Open WhatsApp';
+  $('sBack').disabled=qpos===0;
+}
+$('sGo').onclick=()=>{
+  const o=orders[queue[qpos]];opened=true;
+  location.href='whatsapp://send?text='+encodeURIComponent(messageOf(o));     // opens the WhatsApp app (the page stays here)
+};
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)return;
+  if(!$('sendSheet').hidden&&opened){           // back from WhatsApp: this one is sent, show the next
+    orders[queue[qpos]].sent=true;persist();opened=false;qpos++;showStep();
+  }
+  refreshCustomers();
+});
+$('sSkip').onclick=()=>{opened=false;qpos++;showStep();};
+$('sBack').onclick=()=>{if(qpos>0){opened=false;qpos--;showStep();}};
+$('sClose').onclick=()=>{$('sendSheet').hidden=true;renderOrders();renderBar();};
+
+/* ---------- bottom bar ---------- */
+function renderBar(){
+  const has=ready(state),wait=orders.filter(o=>!o.sent).length;
+  $('addBtn').textContent=editing!==null?'✓ Save order':'＋ Add order';
+  $('addBtn').disabled=!has;
+  const n=wait+(has?1:0);
+  $('sendBtn').textContent=n>1?'Send all ('+n+')':'Send';
+  $('sendBtn').disabled=!n;
+}
+$('addBtn').onclick=addOrder;
+$('sendBtn').onclick=()=>{
+  if(ready(state)&&!addOrder())return;              // the order on screen joins the list first
+  openSender(orders.map((o,i)=>o.sent?-1:i).filter(i=>i>=0));
+};
+$('clearBtn').onclick=()=>{
+  const b=$('clearBtn');
+  if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Sure?';setTimeout(()=>{b.classList.remove('armed');b.textContent='Clear';},2500);return;}
+  b.classList.remove('armed');b.textContent='Clear';
+  if(editing!==null){toast('Edit cancelled - order removed');}
+  editing=null;state=blank(state.group);$('other').value=$('note').value=$('po').value='';persist();renderAll();toast('Cleared (the list stays)');
+};
+
+function renderAll(){renderGroups();renderCustomers();renderProducts();renderOrders();renderBar();
+  $('po').value=state.po||'';$('other').value=state.other||'';$('note').value=state.note||'';}
+
+$('custSearch').oninput=renderDrop;$('custSearch').onfocus=renderDrop;
+$('custSearch').onblur=()=>setTimeout(()=>{$('custList').hidden=true;},150);
+$('custChange').onclick=()=>{state.customer=null;persist();renderAll();setTimeout(()=>$('custSearch').focus(),50);};
+$('prodSearch').oninput=renderProducts;
+$('po').oninput=e=>{state.po=e.target.value;persist();};
+$('other').oninput=e=>{state.other=e.target.value;persist();renderBar();};
+$('note').oninput=e=>{state.note=e.target.value;persist();};
+
+/* ---------- customers from Odoo (through Firebase, behind the PIN) + products from lists.json ---------- */
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+async function unzip(b64){const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));const s=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));return await new Response(s).text();}
+async function loadCustomers(pin){
+  const r=await fetch(FS_DOC+await sha256('iat-qo|'+pin),{cache:'no-store'});
+  if(r.status===404||r.status===403)return null;
+  if(!r.ok)throw new Error('net');
+  const f=(await r.json()).fields||{};let t=(f.t||{}).stringValue||'{}';
+  if((f.z||{}).booleanValue)t=await unzip(t);
+  return JSON.parse(t);
+}
+function showInfo(){const u=load('cust_at');$('listInfo').innerHTML=LISTS.customers.length+' cust<br>'+(u?esc(u.slice(5,16)):'');}
+async function refreshCustomers(){
+  const pin=load('pin');if(!pin)return;
+  try{const j=await loadCustomers(pin);
+    if(!j){save('pin',null);askPin('The PIN was changed - enter the new PIN.');return;}
+    LISTS.customers=j.customers||[];save('customers',LISTS.customers);save('cust_at',j.updated||'');showInfo();
+  }catch(e){showInfo();}
+}
+function askPin(m){$('pinBox').hidden=false;$('pinMsg').textContent=m||'';setTimeout(()=>$('pinIn').focus(),50);}
+$('pinGo').onclick=async()=>{
+  const pin=$('pinIn').value.trim();if(pin.length<4){$('pinMsg').textContent='The PIN has at least 4 digits';return;}
+  $('pinGo').disabled=true;$('pinMsg').textContent='Checking…';
+  try{const j=await loadCustomers(pin);
+    if(!j){$('pinMsg').textContent='Wrong PIN';return;}
+    save('pin',pin);LISTS.customers=j.customers||[];save('customers',LISTS.customers);save('cust_at',j.updated||'');
+    $('pinBox').hidden=true;$('pinIn').value='';renderAll();showInfo();
+  }catch(e){$('pinMsg').textContent='No internet - try again';}
+  finally{$('pinGo').disabled=false;}
+};
+$('pinIn').onkeydown=e=>{if(e.key==='Enter')$('pinGo').click();};
+$('listInfo').onclick=()=>{if(confirm('Change the PIN on this phone?')){save('pin',null);askPin();}};
+
+renderAll();showInfo();
+fetch('lists.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
+  if(!Array.isArray(j.products))throw 0;LISTS.products=j.products;save('lists',{products:j.products});renderProducts();renderOrders();renderBar();
+}).catch(()=>{});
+if(load('pin'))refreshCustomers();else askPin();
+</script>
+</body>
+</html>

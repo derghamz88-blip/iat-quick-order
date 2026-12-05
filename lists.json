@@ -1,0 +1,701 @@
+{
+ "_help": "Products for IAT Quick Order. Customers are NOT here any more: they come from Odoo (the Reference field = short name) through Firebase, behind the PIN. prefix = word after the quantity (kg, ctn, trays or empty); groups = Fresh / Next Day / Tender.",
+ "products": [
+  {
+   "cat": "By kg",
+   "name": "Chicken",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Liver",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Breast",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Whole Legs",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Thigh",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Drum",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Wings",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "BREAST WITH BONE",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Chicken BLW Wings",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Thigh BL-SL",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Thigh BL-SO",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Thigh SL",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Whole legs BL-SL",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Whole legs BL-SO",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Whole legs SL",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Heart",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Gizzard",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Tail",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Minced",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Bone",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Kashra",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Neck",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Skin",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Mix Chicken",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Chicken shawarma",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "By kg",
+   "name": "Drumette",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Whole chicken (pcs)",
+   "name": "whole chicken 800",
+   "prefix": "",
+   "label": "pcs",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Whole chicken (pcs)",
+   "name": "whole chicken 900",
+   "prefix": "",
+   "label": "pcs",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Whole chicken (pcs)",
+   "name": "whole chicken 1000",
+   "prefix": "",
+   "label": "pcs",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Whole chicken (pcs)",
+   "name": "whole chicken 1100",
+   "prefix": "",
+   "label": "pcs",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Whole chicken (pcs)",
+   "name": "whole chicken 1200",
+   "prefix": "",
+   "label": "pcs",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Whole chicken (pcs)",
+   "name": "whole chicken 1300",
+   "prefix": "",
+   "label": "pcs",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Whole chicken (pcs)",
+   "name": "whole chicken 1400",
+   "prefix": "",
+   "label": "pcs",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Whole chicken (pcs)",
+   "name": "whole chicken 1500",
+   "prefix": "",
+   "label": "pcs",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Cartons",
+   "name": "chicken 800",
+   "prefix": "ctn",
+   "label": "ctn",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Cartons",
+   "name": "chicken 900",
+   "prefix": "ctn",
+   "label": "ctn",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Cartons",
+   "name": "chicken 1000",
+   "prefix": "ctn",
+   "label": "ctn",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Cartons",
+   "name": "chicken 1100",
+   "prefix": "ctn",
+   "label": "ctn",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Cartons",
+   "name": "chicken 1200",
+   "prefix": "ctn",
+   "label": "ctn",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Cartons",
+   "name": "chicken 1300",
+   "prefix": "ctn",
+   "label": "ctn",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Cartons",
+   "name": "chicken 1400",
+   "prefix": "ctn",
+   "label": "ctn",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Cartons",
+   "name": "chicken 1500",
+   "prefix": "ctn",
+   "label": "ctn",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Liver 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Breast 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Whole Legs 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Thigh 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Drum 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Wings 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Thigh BL-SL 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Thigh BL-SO 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Thigh SL 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Whole legs BL-SL 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Whole legs BL-SO 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Whole legs SL 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Heart 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Gizzard 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Whole Legs 500 FF",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Thigh 500 FF",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Drum 500 FF",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Wings 500 FF",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "DRUM SL 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Minced 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Drum Bl/Sl 500",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "500 g trays",
+   "name": "Liver 400",
+   "prefix": "",
+   "label": "trays",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Frozen",
+   "name": "Whole Chicken Frozen",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Frozen",
+   "name": "Breast Frozen",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ]
+  },
+  {
+   "cat": "Tender",
+   "name": "tender breast",
+   "prefix": "kg",
+   "label": "kg",
+   "groups": [
+    "Tender"
+   ]
+  },
+  {
+   "cat": "Tender",
+   "name": "tender breast 400",
+   "prefix": "trays",
+   "label": "trays",
+   "groups": [
+    "Tender"
+   ]
+  },
+  {
+   "cat": "Tender",
+   "name": "tender breast 450",
+   "prefix": "trays",
+   "label": "trays",
+   "groups": [
+    "Tender"
+   ]
+  },
+  {
+   "cat": "Tender",
+   "name": "tender breast 500",
+   "prefix": "trays",
+   "label": "trays",
+   "groups": [
+    "Tender"
+   ]
+  }
+ ]
+}
