@@ -90,10 +90,14 @@ details textarea{margin-top:5px}
 .ln .qv{flex:none;width:54px;height:32px;text-align:center;padding:2px;font-weight:800;color:var(--teal)}
 /* while the phone keyboard is open, hide the bottom bar so it does not sit on top of what you type */
 /* products on the page: small buttons by heading */
-.pcat{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px}
-.pcat .cl{font-size:9px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;width:42px;flex:none}
-.pcat .c{border:1px solid var(--b2);background:var(--s2);border-radius:6px;padding:5px 8px;font-weight:700;font-size:12px;min-height:30px}
-.pcat .c.on{background:var(--amber);border-color:var(--amber);color:#1a1300}
+.pdd{position:relative}
+.pddb{display:flex;align-items:center;gap:6px;width:100%;border:1px solid var(--b2);background:var(--s2);border-radius:var(--r);padding:8px 10px;font-weight:800;font-size:14px;color:var(--amber);text-align:left}
+.pddb span{flex:1}.pddb b{color:var(--muted)}
+.pddb.on{border-color:var(--amber)}
+.pddl{position:absolute;left:0;right:0;top:100%;margin-top:3px;z-index:9;background:var(--s1);border:1px solid var(--b2);border-radius:var(--r);box-shadow:0 10px 28px #000c;padding:4px;max-height:60vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px}
+.pddl .cl{grid-column:1/-1;font-size:9px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:5px 4px 1px}
+.pddl .it{border:0;background:var(--s2);border-radius:5px;padding:7px 5px;font-size:12px;font-weight:700;text-align:left;line-height:1.15}
+.pddl .it.on{background:var(--amber);color:#1a1300}
 .pbox{margin-top:6px;border-top:1px solid var(--b1);padding-top:4px}
 .segc{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .segc button{border:1px solid var(--b1);background:var(--s2);border-radius:6px;padding:5px 9px;font-weight:700;font-size:12px;min-height:30px;color:var(--muted)}
@@ -306,7 +310,7 @@ function renderDrop(){
 }
 
 /* ---------- products: product list -> pack (kg / tray…) -> detail (BL-SL…) -> quantity ---------- */
-let pk={fam:null,pack:null,cut:null};
+let pk={fam:null,pack:null,cut:null},ddOpen=false;
 const pkReset=()=>{pk={fam:null,pack:null,cut:null};};
 const NOTES_DEF=['small size','big size','in tray','without skin','without neck','cleaned'];
 const ONOTES_DEF=['Company pick up','Urgent','Morning delivery'];
@@ -351,14 +355,22 @@ function renderPicker(){
   const fams=LISTS.families.filter(f=>inGroup(f,state.group));
   if(!pk.fam&&fams.length===1)setFam(fams[0]);          // one product only (Tender): open it straight away
   const f=pk.fam,cats=uniq(fams.map(x=>x.cat||''));
-  const grid=document.createElement('div');grid.className='pgrid';
-  cats.forEach(c=>{                     // all products on the page, small, under their heading
-    const r=document.createElement('div');r.className='pcat';
-    if(c&&cats.length>1)r.insertAdjacentHTML('beforeend','<span class="cl">'+esc(c)+'</span>');
-    fams.filter(x=>(x.cat||'')===c).forEach(x=>r.appendChild(chip(esc(x.name),()=>{if(pk.fam===x)pkReset();else setFam(x);renderPicker();},x===f?'on':'')));
-    grid.appendChild(r);
-  });
-  box.appendChild(grid);
+  // small drop-down list inside the page: three columns, by heading; the rest of the page stays in view
+  const dd=document.createElement('div');dd.className='pdd';
+  const btn=document.createElement('button');btn.className='pddb'+(f?' on':'');
+  btn.innerHTML='<span>'+(f?esc(f.name):'🍗 Choose product')+'</span><b>'+(ddOpen?'▴':'▾')+'</b>';
+  btn.onmousedown=e=>e.preventDefault();btn.onclick=()=>{ddOpen=!ddOpen;renderPicker();};
+  dd.appendChild(btn);
+  if(ddOpen){
+    const pan=document.createElement('div');pan.className='pddl';
+    cats.forEach(c=>{
+      if(c&&cats.length>1)pan.insertAdjacentHTML('beforeend','<div class="cl">'+esc(c)+'</div>');
+      fams.filter(x=>(x.cat||'')===c).forEach(x=>{const it=document.createElement('button');it.className='it'+(x===f?' on':'');it.textContent=x.name;
+        it.onmousedown=e=>e.preventDefault();it.onclick=()=>{ddOpen=false;setFam(x);renderPicker();};pan.appendChild(it);});
+    });
+    dd.appendChild(pan);
+  }
+  box.appendChild(dd);
   if(!f)return;
   const pb=document.createElement('div');pb.className='pbox';box.appendChild(pb);
   const packs=packsOf(f),cuts=cutsOf(f,pk.pack);
@@ -418,7 +430,8 @@ function addItem(f,o,size,q,note,quiet){
   return true;
 }
 function afterAdd(){
-  pkReset();persist();renderLines();renderPicker();renderUsual();renderBar();
+  pkReset();ddOpen=true;                          // the list opens again for the next product
+  persist();renderLines();renderPicker();renderUsual();renderBar();
   if(document.activeElement)document.activeElement.blur();
 }
 
@@ -575,6 +588,8 @@ $('clearBtn').onclick=()=>{
 
 document.addEventListener('focusin',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))document.body.classList.add('kb');});
 document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName))document.body.classList.remove('kb');},60));
+
+document.addEventListener('pointerdown',e=>{if(ddOpen&&!e.target.closest('.pdd')){ddOpen=false;renderPicker();}});
 
 function renderAll(){renderGroups();renderCustomers();renderLines();renderUsual();renderPicker();renderOrders();renderBar();renderNoteSel();
   $('po').value=state.po||'';$('other').value=state.other||'';$('note').value=state.note||'';}
