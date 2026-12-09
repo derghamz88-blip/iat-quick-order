@@ -94,12 +94,13 @@ details textarea{margin-top:5px}
 .pddb{display:flex;align-items:center;gap:6px;width:100%;border:1px solid var(--b2);background:var(--s2);border-radius:var(--r);padding:8px 10px;font-weight:800;font-size:14px;color:var(--amber);text-align:left}
 .pddb span{flex:1}.pddb b{color:var(--muted)}
 .pddb.on{border-color:var(--amber)}
-.pddl{position:absolute;left:0;right:0;top:100%;margin-top:3px;z-index:9;background:var(--s1);border:1px solid var(--b2);border-radius:var(--r);box-shadow:0 10px 28px #000c;padding:4px;max-height:60vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px}
+.pddl{position:absolute;left:0;right:0;top:100%;margin-top:3px;z-index:9;background:var(--s1);border:1px solid var(--b2);border-radius:var(--r);box-shadow:0 10px 28px #000c;padding:4px;max-height:58vh;overflow:auto;display:grid;grid-template-columns:1fr;gap:2px}
 .pddl .cl{grid-column:1/-1;font-size:9px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:5px 4px 1px}
-.pddl .it{border:0;background:var(--s2);border-radius:5px;padding:7px 5px;font-size:12px;font-weight:700;text-align:left;line-height:1.15}
+.pddl .it{border:0;background:var(--s2);border-radius:5px;padding:5px 10px;font-size:13px;font-weight:700;text-align:left;line-height:1.15}
 .pddl .it.on{background:var(--amber);color:#1a1300}
 .pbox{margin-top:6px;border-top:1px solid var(--b1);padding-top:4px}
-.segc{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.segc{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;align-items:center}
+.segc .sl{font-size:9px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;width:46px;flex:none}
 .segc button{border:1px solid var(--b1);background:var(--s2);border-radius:6px;padding:5px 9px;font-weight:700;font-size:12px;min-height:30px;color:var(--muted)}
 .segc button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .npre{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
@@ -345,8 +346,9 @@ function presetChips(list,target,after){          // small ready notes: tap one 
     d.appendChild(b);});
   target.addEventListener('input',paint);paint();return d;
 }
-function seg(items,cur,fn){              // a row of small buttons, one is chosen
+function seg(items,cur,fn,label){        // a row of small buttons, one is chosen
   const d=document.createElement('div');d.className='segc';
+  if(label)d.insertAdjacentHTML('beforeend','<span class="sl">'+esc(label)+'</span>');
   items.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;if(v===cur)b.className='on';b.onmousedown=e=>e.preventDefault();b.onclick=()=>fn(v);d.appendChild(b);});
   return d;
 }
@@ -355,7 +357,7 @@ function renderPicker(){
   const fams=LISTS.families.filter(f=>inGroup(f,state.group));
   if(!pk.fam&&fams.length===1)setFam(fams[0]);          // one product only (Tender): open it straight away
   const f=pk.fam,cats=uniq(fams.map(x=>x.cat||''));
-  // small drop-down list inside the page: three columns, by heading; the rest of the page stays in view
+  // small drop-down list inside the page: one under the other, by heading; the rest of the page stays in view
   const dd=document.createElement('div');dd.className='pdd';
   const btn=document.createElement('button');btn.className='pddb'+(f?' on':'');
   btn.innerHTML='<span>'+(f?esc(f.name):'🍗 Choose product')+'</span><b>'+(ddOpen?'▴':'▾')+'</b>';
@@ -374,9 +376,10 @@ function renderPicker(){
   if(!f)return;
   const pb=document.createElement('div');pb.className='pbox';box.appendChild(pb);
   const packs=packsOf(f),cuts=cutsOf(f,pk.pack);
-  if(packs.length>1)pb.appendChild(seg(packs.map(p=>[p,p]),pk.pack,v=>{pk.pack=v;pk.cut=cutsOf(f,v)[0];renderPicker();}));
-  if(cuts.length>1)pb.appendChild(seg(cuts.map(c=>[c,c||'Normal']),pk.cut,v=>{pk.cut=v;renderPicker();}));
+  if(packs.length>1)pb.appendChild(seg(packs.map(p=>[p,p]),pk.pack,v=>{pk.pack=v;pk.cut=cutsOf(f,v)[0];pk.packg='';renderPicker();},'Unit'));
+  if(cuts.length>1)pb.appendChild(seg(cuts.map(c=>[c,c||'Normal']),pk.cut,v=>{pk.cut=v;renderPicker();},'Type'));
   const o=optOf(f,pk.pack,pk.cut);if(!o)return;
+  if(o.packaging&&o.packaging.length)pb.appendChild(seg([['','Normal']].concat(o.packaging.map(x=>[x,x])),pk.packg||'',v=>{pk.packg=v;renderPicker();},'Packing'));
   if(o.sizes)renderSizes(pb,f,o);else renderQty(pb,f,o);
   setTimeout(()=>pb.scrollIntoView({block:'nearest',behavior:'smooth'}),30);
 }
@@ -394,7 +397,7 @@ function alreadyNote(box,products,unit){
   if(had.length)box.insertAdjacentHTML('beforeend','<div class="inord">Already in this order: '+esc(had.map(l=>fmt(l.qty)+' '+l.product).join(', '))+' - adding puts it on top</div>');
 }
 function renderQty(box,f,o){
-  const add=()=>{if(addItem(f,o,null,s.val(),nt.value.trim()))afterAdd();};
+  const add=()=>{if(addItem(f,o,null,s.val(),withPack(nt.value.trim())))afterAdd();};
   const s=stepper('qrow',add);s.row.insertAdjacentHTML('beforeend','<span class="u">'+esc(o.unit)+'</span>');s.inp.id='qIn';box.appendChild(s.row);
   const quick=document.createElement('div');quick.className='quick';
   quick.innerHTML='<button>+5</button><button>+10</button><button>+50</button><button class="ok">Add ✓</button>';box.appendChild(quick);
@@ -409,7 +412,7 @@ function renderSizes(box,f,o){      // all sizes at once: fill the ones you need
   const nt=noteRow(box,notesList(),'📝 Note for these (optional)');
   const ok=document.createElement('button');ok.className='okw';ok.textContent='Add ✓';box.appendChild(ok);
   const add=()=>{const got=rows.filter(([,s])=>s.val()>0);if(!got.length){toast('Write the quantity');return;}
-    got.forEach(([sz,s])=>addItem(f,o,sz,s.val(),nt.value.trim(),true));toast(got.length+' size(s) added');afterAdd();};
+    got.forEach(([sz,s])=>addItem(f,o,sz,s.val(),withPack(nt.value.trim()),true));toast(got.length+' size(s) added');afterAdd();};
   ok.onclick=add;
   alreadyNote(box,o.sizes.map(sz=>o.template.replace('{size}',sz)),o.unit);
 }
@@ -429,6 +432,7 @@ function addItem(f,o,size,q,note,quiet){
   const use=load('use')||{};use[f.name]=(use[f.name]||0)+1;save('use',use);
   return true;
 }
+const withPack=n=>[pk.packg,n].filter(Boolean).join(', ');   // e.g. "Al Jood, big size" -> written as ( Al Jood, big size )
 function afterAdd(){
   pkReset();ddOpen=true;                          // the list opens again for the next product
   persist();renderLines();renderPicker();renderUsual();renderBar();
