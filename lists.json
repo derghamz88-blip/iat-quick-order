@@ -1,5 +1,5 @@
 {
- "_help": "Products for IAT Quick Order, by family. Search finds the family (name or ar words), then you pick an option (and a size if it has sizes). product = text written in the message; prefix = word after the quantity (kg, ctn, trays or empty); unit = what the app shows; template + sizes = the size is put in {size}. groups = Fresh / Next Day / Tender. Customers come from Odoo (Reference) through Firebase, behind the PIN. notes = ready notes for one product (the '+ note' list), order_notes = ready notes for the whole order: add or remove words here, no code change. cat = the small heading the product sits under. pack / cut (optional) = force the two button rows (e.g. Tender: pack Zaki, sizes 400/450/500).",
+ "_help": "Products for IAT Quick Order, by family. Search finds the family (name or ar words), then you pick an option (and a size if it has sizes). product = text written in the message; prefix = word after the quantity (kg, ctn, trays or empty); unit = what the app shows; template + sizes = the size is put in {size}. groups = Fresh / Next Day / Tender. Customers come from Odoo (Reference) through Firebase, behind the PIN. notes = ready notes for one product (the '+ note' list), order_notes = ready notes for the whole order: add or remove words here, no code change. cat = the small heading the product sits under. pack / cut (optional) = force the two button rows (e.g. Tender: pack Zaki, sizes 400/450/500). packaging (optional, on an option) = packing / brand buttons (e.g. Al Jood); the choice is written in the line's ( ) note, which IAT Orders reads as a note.",
  "notes": [
   "small size",
   "big size",
@@ -39,6 +39,11 @@
       "1300",
       "1400",
       "1500"
+     ],
+     "packaging": [
+      "Al Jood",
+      "Al Balad",
+      "5 pcs per bag"
      ]
     },
     {
@@ -55,6 +60,11 @@
       "1300",
       "1400",
       "1500"
+     ],
+     "packaging": [
+      "Al Jood",
+      "Al Balad",
+      "5 pcs per bag"
      ]
     }
    ],
