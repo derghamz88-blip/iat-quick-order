@@ -73,15 +73,15 @@ details textarea{margin-top:5px}
 .chips .c.sz{min-width:58px}
 .chips .hd{width:100%;font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .qrow{display:flex;gap:6px;width:100%;align-items:center}
-.qrow input{font-size:20px;font-weight:800;text-align:center;flex:1;padding:8px}
+.qrow input{font-size:19px;font-weight:800;text-align:center;flex:1;padding:6px}
 .qrow .u{color:var(--muted);font-weight:700;min-width:40px}
 .qrow .ok{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:11px 16px;font-weight:800}
 /* quantity stepper (− number +) */
-.qrow .st{flex:none;width:52px;height:48px;border-radius:10px;border:1px solid var(--b2);background:var(--s3);font-size:26px;font-weight:800;color:var(--blue);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.qrow .st{flex:none;width:48px;height:42px;border-radius:10px;border:1px solid var(--b2);background:var(--s3);font-size:26px;font-weight:800;color:var(--blue);touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .qrow .st.mn{color:var(--red)}
-.qrow input{min-width:0;height:48px}
+.qrow input{min-width:0;height:42px}
 .quick{display:flex;gap:5px;width:100%;margin-top:6px}
-.quick button{flex:1;border:1px solid var(--b1);background:var(--s2);border-radius:8px;padding:9px 0;font-weight:800;font-size:13px;color:var(--teal);touch-action:manipulation}
+.quick button{flex:1;border:1px solid var(--b1);background:var(--s2);border-radius:8px;padding:7px 0;font-weight:800;font-size:13px;color:var(--teal);touch-action:manipulation}
 .quick .ok{flex:1.6;border:0;background:var(--blue);color:#fff;font-size:14px}
 .inord{font-size:11px;color:var(--amber);margin-top:5px}
 .chips .c{min-height:40px}
@@ -89,21 +89,23 @@ details textarea{margin-top:5px}
 .ln .sb.mn{color:var(--red)}
 .ln .qv{flex:none;width:54px;height:32px;text-align:center;padding:2px;font-weight:800;color:var(--teal)}
 /* while the phone keyboard is open, hide the bottom bar so it does not sit on top of what you type */
-/* product lists (dropdowns) */
-.sel{font:inherit;color:var(--txt);background:var(--s2);border:1px solid var(--b2);border-radius:var(--r);padding:9px 8px;width:100%;font-weight:700;min-height:42px}
-.sel.pf{font-size:15px;color:var(--amber)}
-.srow{display:flex;gap:6px;margin-top:6px}.srow .sel{flex:1;min-width:0}
-.nrow{display:flex;gap:6px;align-items:flex-start;margin-top:6px}
-.nrow .qnote,.nrow .onote{flex:1;margin-top:0;min-width:0}
-.nrow .sel.ns{width:auto;flex:none;max-width:42%;font-size:12px;color:var(--teal);min-height:36px;padding:7px 4px}
-#noteSel{flex:none;display:flex}
-#noteSel .sel.ns{max-width:none;width:118px}
-.nrow .onote{min-height:40px}
-.szrow{display:flex;gap:6px;align-items:center;margin-top:5px}
+/* products on the page: small buttons by heading */
+.pcat{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:4px}
+.pcat .cl{font-size:9px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;width:42px;flex:none}
+.pcat .c{border:1px solid var(--b2);background:var(--s2);border-radius:6px;padding:5px 8px;font-weight:700;font-size:12px;min-height:30px}
+.pcat .c.on{background:var(--amber);border-color:var(--amber);color:#1a1300}
+.pbox{margin-top:6px;border-top:1px solid var(--b1);padding-top:4px}
+.segc{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.segc button{border:1px solid var(--b1);background:var(--s2);border-radius:6px;padding:5px 9px;font-weight:700;font-size:12px;min-height:30px;color:var(--muted)}
+.segc button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.npre{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.npre button{border:1px solid var(--b1);background:none;border-radius:12px;padding:3px 8px;font-size:11px;font-weight:600;color:var(--teal)}
+.npre button.on{background:#0f2a2a;border-color:var(--teal)}
+.szrow{display:flex;gap:6px;align-items:center;margin-top:4px}
 .szrow b{width:48px;color:var(--amber);font-size:15px}
-.szrow .st{flex:none;width:46px;height:40px;border-radius:9px;border:1px solid var(--b2);background:var(--s3);font-size:22px;font-weight:800;color:var(--blue);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.szrow .st{flex:none;width:44px;height:36px;border-radius:9px;border:1px solid var(--b2);background:var(--s3);font-size:22px;font-weight:800;color:var(--blue);touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .szrow .st.mn{color:var(--red)}
-.szrow input{flex:1;min-width:0;height:40px;text-align:center;font-size:18px;font-weight:800;padding:4px}
+.szrow input{flex:1;min-width:0;height:36px;text-align:center;font-size:18px;font-weight:800;padding:4px}
 .okw{width:100%;margin-top:6px;border:0;background:var(--blue);color:#fff;border-radius:8px;padding:12px;font-weight:800;font-size:14px}
 .picker .hd{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:8px}
 .usual{margin-top:6px}
@@ -178,7 +180,7 @@ body.kb .bar{display:none}
     <div id="pick"></div>
   </div>
 
-  <div class="nrow"><textarea id="note" class="onote" rows="1" placeholder="📝 Note for the whole order"></textarea><span id="noteSel"></span></div>
+  <textarea id="note" class="onote" rows="1" placeholder="📝 Note for the whole order"></textarea><div id="noteSel"></div>
   <details id="moreBox">
     <summary>➕ Item not in the list</summary>
     <textarea id="other" rows="2" placeholder="One per line (e.g. 5 kg breast big size)"></textarea>
@@ -311,6 +313,7 @@ const ONOTES_DEF=['Company pick up','Urgent','Morning delivery'];
 const notesList=()=>LISTS.notes||NOTES_DEF, onotesList=()=>LISTS.order_notes||ONOTES_DEF;
 /* each option of a family = a pack (kg, 500 tray, Pieces, Carton…) + a detail (Normal, BL-SL, BL-SO, SL, with bone…) */
 function packCut(o){
+  if(o.pack)return {pack:o.pack,cut:o.cut||''};
   const L=String(o.label||'').trim();
   if(o.unit==='trays'){const m=L.match(/\d{3,4}/);return {pack:(m?m[0]+' tray':'tray'),cut:L.replace(/\d{3,4}/,'').replace(/\btrays?\b/i,'').trim()};}
   if(o.unit==='kg')return {pack:'kg',cut:/^kg$/i.test(L)?'':L};
@@ -325,38 +328,45 @@ function setFam(f,o){
   if(o){const x=packCut(o);pk={fam:f,pack:x.pack,cut:x.cut};return;}
   const p=packsOf(f)[0];pk={fam:f,pack:p,cut:cutsOf(f,p)[0]};
 }
-function mkSelect(cls,first,items,cur,onch){
-  const s=document.createElement('select');s.className='sel '+(cls||'');
-  s.innerHTML=(first?'<option value="">'+esc(first)+'</option>':'')+items.map(([v,t])=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(t)+'</option>').join('');
-  s.onchange=()=>onch(s.value);return s;
-}
 function noteRow(box,list,ph){
-  const w=document.createElement('div');w.className='nrow';
   const inp=document.createElement('input');inp.className='qnote';inp.placeholder=ph;inp.enterKeyHint='done';inp.autocomplete='off';
-  w.appendChild(inp);w.appendChild(presetSel(list,inp,null));box.appendChild(w);return inp;
+  box.appendChild(inp);box.appendChild(presetChips(list,inp,null));return inp;
 }
-function presetSel(list,target,after){            // a list of ready notes: picking one adds it to the note
-  const sel=mkSelect('ns','＋ note ▾',list.map(n=>[n,n]),null,v=>{
-    if(v){const t=target.value.trim();if(!t.toLowerCase().split(/,\s*/).includes(v.toLowerCase()))target.value=(t?t+', ':'')+v;if(after)after();}
-    sel.value='';
-  });
-  return sel;
+function presetChips(list,target,after){          // small ready notes: tap one to add it to the note (tap again to take it off)
+  const d=document.createElement('div');d.className='npre';
+  const paint=()=>{const have=target.value.toLowerCase().split(/,\s*/);d.querySelectorAll('button').forEach(b=>b.classList.toggle('on',have.includes(b.textContent.toLowerCase())));};
+  list.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onmousedown=e=>e.preventDefault();
+    b.onclick=()=>{const parts=target.value.split(/,\s*/).map(x=>x.trim()).filter(Boolean),i=parts.findIndex(x=>x.toLowerCase()===n.toLowerCase());
+      if(i>=0)parts.splice(i,1);else parts.push(n);target.value=parts.join(', ');paint();if(after)after();};
+    d.appendChild(b);});
+  target.addEventListener('input',paint);paint();return d;
+}
+function seg(items,cur,fn){              // a row of small buttons, one is chosen
+  const d=document.createElement('div');d.className='segc';
+  items.forEach(([v,t])=>{const b=document.createElement('button');b.textContent=t;if(v===cur)b.className='on';b.onmousedown=e=>e.preventDefault();b.onclick=()=>fn(v);d.appendChild(b);});
+  return d;
 }
 function renderPicker(){
   const box=$('pick');box.innerHTML='';
-  const fams=LISTS.families.filter(f=>inGroup(f,state.group)),f=pk.fam;
-  box.appendChild(mkSelect('pf','🍗 Choose product ▾',fams.map(x=>[x.name,x.name+(x.ar?'  ·  '+String(x.ar).split(/\s+/)[0]:'')]),f&&f.name,v=>{setFam(fams.find(x=>x.name===v));renderPicker();}));
+  const fams=LISTS.families.filter(f=>inGroup(f,state.group));
+  if(!pk.fam&&fams.length===1)setFam(fams[0]);          // one product only (Tender): open it straight away
+  const f=pk.fam,cats=uniq(fams.map(x=>x.cat||''));
+  const grid=document.createElement('div');grid.className='pgrid';
+  cats.forEach(c=>{                     // all products on the page, small, under their heading
+    const r=document.createElement('div');r.className='pcat';
+    if(c&&cats.length>1)r.insertAdjacentHTML('beforeend','<span class="cl">'+esc(c)+'</span>');
+    fams.filter(x=>(x.cat||'')===c).forEach(x=>r.appendChild(chip(esc(x.name),()=>{if(pk.fam===x)pkReset();else setFam(x);renderPicker();},x===f?'on':'')));
+    grid.appendChild(r);
+  });
+  box.appendChild(grid);
   if(!f)return;
+  const pb=document.createElement('div');pb.className='pbox';box.appendChild(pb);
   const packs=packsOf(f),cuts=cutsOf(f,pk.pack);
-  if(packs.length>1||cuts.length>1){
-    const r=document.createElement('div');r.className='srow';
-    if(packs.length>1)r.appendChild(mkSelect('pp','',packs.map(p=>[p,p]),pk.pack,v=>{pk.pack=v;pk.cut=cutsOf(f,v)[0];renderPicker();}));
-    if(cuts.length>1)r.appendChild(mkSelect('pc','',cuts.map(c=>[c,c||'Normal']),pk.cut,v=>{pk.cut=v;renderPicker();}));
-    box.appendChild(r);
-  }
+  if(packs.length>1)pb.appendChild(seg(packs.map(p=>[p,p]),pk.pack,v=>{pk.pack=v;pk.cut=cutsOf(f,v)[0];renderPicker();}));
+  if(cuts.length>1)pb.appendChild(seg(cuts.map(c=>[c,c||'Normal']),pk.cut,v=>{pk.cut=v;renderPicker();}));
   const o=optOf(f,pk.pack,pk.cut);if(!o)return;
-  if(o.sizes)renderSizes(box,f,o);else renderQty(box,f,o);
-  setTimeout(()=>$('pick').parentNode.scrollIntoView({block:'nearest',behavior:'smooth'}),30);
+  if(o.sizes)renderSizes(pb,f,o);else renderQty(pb,f,o);
+  setTimeout(()=>pb.scrollIntoView({block:'nearest',behavior:'smooth'}),30);
 }
 function stepper(cls,onAdd){        // − [number] +   (press and hold repeats; the keyboard opens only if you tap the number)
   const row=document.createElement('div');row.className=cls;
@@ -576,7 +586,7 @@ $('po').oninput=e=>{state.po=e.target.value;persist();};
 $('other').oninput=e=>{state.other=e.target.value;persist();renderBar();};
 $('note').oninput=e=>{state.note=e.target.value;persist();};
 function renderNoteSel(){const n=$('note'),w=$('noteSel');w.innerHTML='';
-  w.appendChild(presetSel(onotesList(),n,()=>{state.note=n.value;persist();}));}
+  w.appendChild(presetChips(onotesList(),n,()=>{state.note=n.value;persist();}));}
 
 /* ---------- customers from Odoo (through Firebase, behind the PIN) + products from lists.json ---------- */
 async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
