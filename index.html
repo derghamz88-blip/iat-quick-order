@@ -78,6 +78,23 @@ details textarea{margin-top:5px}
 .qrow input{font-size:20px;font-weight:800;text-align:center;flex:1;padding:8px}
 .qrow .u{color:var(--muted);font-weight:700;min-width:40px}
 .qrow .ok{border:0;background:var(--blue);color:#fff;border-radius:8px;padding:11px 16px;font-weight:800}
+/* quantity stepper (− number +) */
+.qrow .st{flex:none;width:52px;height:48px;border-radius:10px;border:1px solid var(--b2);background:var(--s3);font-size:26px;font-weight:800;color:var(--blue);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.qrow .st.mn{color:var(--red)}
+.qrow input{min-width:0;height:48px}
+.quick{display:flex;gap:5px;width:100%;margin-top:6px}
+.quick button{flex:1;border:1px solid var(--b1);background:var(--s2);border-radius:8px;padding:9px 0;font-weight:800;font-size:13px;color:var(--teal);touch-action:manipulation}
+.quick .ok{flex:1.6;border:0;background:var(--blue);color:#fff;font-size:14px}
+.inord{font-size:11px;color:var(--amber);margin-top:5px}
+.crumb .cp{background:none;color:var(--amber);padding:4px 2px;border-radius:0;font-size:13px}
+.crumb .sep{color:var(--muted)}
+.chips .c{min-height:40px}
+.ln .sb{flex:none;width:34px;height:32px;border-radius:7px;border:1px solid var(--b1);background:var(--s2);font-size:19px;font-weight:800;color:var(--blue);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.ln .sb.mn{color:var(--red)}
+.ln .qv{flex:none;width:54px;height:32px;text-align:center;padding:2px;font-weight:800;color:var(--teal)}
+/* while the phone keyboard is open, hide the bottom bar so it does not sit on top of what you type */
+body.kb{padding-bottom:0}
+body.kb .bar{display:none}
 
 /* orders list */
 .olist{margin-top:3px}
@@ -270,7 +287,7 @@ function renderDrop(){
 let pk={fam:null,opt:null,size:null};
 function famMatches(q){
   const tk=toks(q),fams=LISTS.families.filter(f=>inGroup(f,state.group));
-  if(!tk.length){const use=load('use')||{};return fams.slice().sort((a,b)=>(use[b.name]||0)-(use[a.name]||0)).slice(0,8);}
+  if(!tk.length){const use=load('use')||{};return fams.slice().sort((a,b)=>(use[b.name]||0)-(use[a.name]||0));}   // all products, most used first
   return fams.map(f=>({f,s:tokScore([f.name,...String(f.ar||'').split(/\s+/),...f.options.map(o=>o.product)],tk).best})).filter(x=>x.s>=0).sort((a,b)=>a.s-b.s).map(x=>x.f);
 }
 function chip(html,fn,cls){const b=document.createElement('button');b.className='c'+(cls?' '+cls:'');b.innerHTML=html;b.onmousedown=e=>e.preventDefault();b.onclick=fn;return b;}
@@ -278,13 +295,18 @@ function renderPicker(){
   const box=$('pick'),cr=$('crumb');box.innerHTML='';
   const f=pk.fam,o=pk.opt;
   $('prodSearch').hidden=!!f;cr.hidden=!f;
-  if(f){cr.innerHTML='';const parts=[f.name,o&&o.label,pk.size].filter(Boolean);
-    cr.insertAdjacentHTML('beforeend','<span>'+esc(parts.join(' › '))+'</span>');
-    const x=document.createElement('button');x.textContent='✕';x.onclick=()=>{pk={fam:null,opt:null,size:null};$('prodSearch').value='';renderPicker();$('prodSearch').focus();};cr.appendChild(x);}
+  if(f){cr.innerHTML='';
+    const step=(txt,fn)=>{const b=document.createElement('button');b.className='cp';b.textContent=txt;b.onmousedown=e=>e.preventDefault();
+      if(fn)b.onclick=()=>{fn();renderPicker();};else b.disabled=true;cr.appendChild(b);};
+    const sep=()=>cr.insertAdjacentHTML('beforeend','<span class="sep">›</span>');
+    step(f.name,(o&&f.options.length>1)?()=>{pk.opt=null;pk.size=null;}:null);   // tap the family = pick another option
+    if(o&&f.options.length>1){sep();step(o.label,(pk.size)?()=>{pk.size=null;}:null);}
+    if(pk.size){sep();step(pk.size,null);}
+    const x=document.createElement('button');x.textContent='✕';x.onclick=()=>{pk={fam:null,opt:null,size:null};$('prodSearch').value='';renderPicker();};cr.appendChild(x);}
   if(!f){
     const q=$('prodSearch').value.trim(),list=famMatches(q);
     if(q&&!list.length){box.innerHTML='<div class="empty">No product - write it under ➕ Other items</div>';return;}
-    if(!q)box.insertAdjacentHTML('beforeend','<div class="hd">Most used</div>');
+    if(!q)box.insertAdjacentHTML('beforeend','<div class="hd">Tap a product (most used first) - or type to search</div>');
     list.forEach(fm=>box.appendChild(chip(esc(fm.name),()=>{pk={fam:fm,opt:fm.options.length===1?fm.options[0]:null,size:null};renderPicker();})));
     return;
   }
@@ -292,12 +314,29 @@ function renderPicker(){
   if(o.sizes&&!pk.size){box.insertAdjacentHTML('beforeend','<div class="hd">Size</div>');
     o.sizes.forEach(s=>box.appendChild(chip(esc(s),()=>{pk.size=s;renderPicker();},'sz')));return;}
   const row=document.createElement('div');row.className='qrow';
-  row.innerHTML='<input id="qIn" inputmode="decimal" placeholder="0"><span class="u">'+esc(o.unit)+'</span><button class="ok">Add ✓</button>';
+  row.innerHTML='<button class="st mn" aria-label="minus">−</button><input id="qIn" inputmode="decimal" enterkeyhint="done" placeholder="0" autocomplete="off"><button class="st" aria-label="plus">+</button><span class="u">'+esc(o.unit)+'</span>';
   box.appendChild(row);
-  const nt=document.createElement('input');nt.className='qnote';nt.placeholder='📝 Note for this product (optional - e.g. in tray, without neck)';box.appendChild(nt);
-  const inp=row.querySelector('input'),add=()=>addLine(+inp.value.replace(',','.'),nt.value.trim());
-  row.querySelector('.ok').onclick=add;inp.onkeydown=e=>{if(e.key==='Enter')add();};nt.onkeydown=e=>{if(e.key==='Enter')add();};
-  setTimeout(()=>inp.focus(),30);
+  const quick=document.createElement('div');quick.className='quick';
+  quick.innerHTML='<button>+5</button><button>+10</button><button>+50</button><button class="ok">Add ✓</button>';
+  box.appendChild(quick);
+  const product=o.template?o.template.replace('{size}',pk.size):o.product,had=state.lines.filter(l=>l.product===product);
+  if(had.length)box.insertAdjacentHTML('beforeend','<div class="inord">Already in this order: '+esc(had.map(l=>fmt(l.qty)).join(' + '))+' '+esc(o.unit)+' - adding puts it on top</div>');
+  const nt=document.createElement('input');nt.className='qnote';nt.placeholder='📝 Note for this product (optional - e.g. in tray, without neck)';nt.enterKeyHint='done';box.appendChild(nt);
+  const inp=row.querySelector('input'),val=()=>+inp.value.replace(',','.')||0;
+  const bump=d=>{inp.value=fmt(Math.max(0,Math.round((val()+d)*1000)/1000))||'';};
+  const [mn,pl]=row.querySelectorAll('.st');hold(mn,()=>bump(-1));hold(pl,()=>bump(1));
+  quick.querySelectorAll('button:not(.ok)').forEach(b=>hold(b,()=>bump(+b.textContent.slice(1)),true));
+  const add=()=>addLine(val(),nt.value.trim());
+  quick.querySelector('.ok').onclick=add;inp.onkeydown=e=>{if(e.key==='Enter')add();};nt.onkeydown=e=>{if(e.key==='Enter')add();};
+  inp.onfocus=()=>inp.select();
+  setTimeout(()=>$('pick').parentNode.scrollIntoView({block:'nearest',behavior:'smooth'}),30);   // no keyboard pops up by itself: use − / + or tap the number to type
+}
+/* press = 1 step; keep pressing = repeats faster (the keyboard does not open) */
+function hold(btn,fn,once){
+  let t=null,iv=null;const stop=()=>{clearTimeout(t);clearInterval(iv);t=iv=null;};
+  btn.onpointerdown=e=>{e.preventDefault();fn();if(once)return;stop();t=setTimeout(()=>{iv=setInterval(fn,90);},420);};
+  btn.onpointerup=btn.onpointerleave=btn.onpointercancel=stop;
+  btn.oncontextmenu=e=>e.preventDefault();btn.onclick=e=>e.preventDefault();
 }
 function addLine(q,note){
   if(!(q>0)){toast('Write the quantity');return;}
@@ -307,17 +346,20 @@ function addLine(q,note){
   else state.lines.push(Object.assign({product,prefix:o.prefix||'',unit:o.unit,qty:q,groups:f.groups},note?{extra:note}:{}));
   const use=load('use')||{};use[f.name]=(use[f.name]||0)+1;save('use',use);
   pk={fam:null,opt:null,size:null};$('prodSearch').value='';
-  persist();renderLines();renderPicker();renderBar();setTimeout(()=>$('prodSearch').focus(),30);
+  persist();renderLines();renderPicker();renderBar();if(document.activeElement)document.activeElement.blur();
 }
 function renderLines(){
   const box=$('lines');box.innerHTML='';
   state.lines.forEach((l,i)=>{
     const r=document.createElement('div');r.className='ln';
-    r.innerHTML='<button class="q"></button><div class="t"></div><button class="ib">✎</button><button class="ib del">✕</button>';
-    const [qb,ed,del]=r.querySelectorAll('button');qb.textContent=fmt(l.qty);
+    r.innerHTML='<button class="sb mn" aria-label="minus">−</button><input class="qv" inputmode="decimal" enterkeyhint="done" autocomplete="off"><button class="sb" aria-label="plus">+</button><div class="t"></div><button class="ib">✎</button><button class="ib del">✕</button>';
+    const [mn,pl,ed,del]=r.querySelectorAll('button'),qv=r.querySelector('input');qv.value=fmt(l.qty);
     r.querySelector('.t').innerHTML=esc([l.prefix,l.product].filter(Boolean).join(' '))+(l.extra?'<small>( '+esc(l.extra)+' )</small>':'');
-    qb.onclick=()=>{const v=prompt(l.product+' - quantity (0 = remove)',fmt(l.qty));if(v===null)return;const n=+v.replace(',','.');
-      if(n>0)l.qty=n;else state.lines.splice(i,1);persist();renderLines();renderBar();};
+    const setQ=n=>{n=Math.round(n*1000)/1000;if(!(n>0))return;l.qty=n;qv.value=fmt(n);persist();renderBar();};
+    hold(mn,()=>setQ(l.qty-1));hold(pl,()=>setQ(l.qty+1));       // − stops at 1; use ✕ to remove
+    qv.onfocus=()=>qv.select();
+    qv.onchange=()=>{const n=+qv.value.replace(',','.');if(n>0)setQ(n);else qv.value=fmt(l.qty);};
+    qv.onkeydown=e=>{if(e.key==='Enter')qv.blur();};
     ed.onclick=()=>{const v=prompt('Note for this product (e.g. in tray, without neck, big size)',l.extra||'');if(v===null)return;
       if(v.trim())l.extra=v.trim();else delete l.extra;persist();renderLines();};
     del.onclick=()=>{state.lines.splice(i,1);persist();renderLines();renderBar();};
@@ -415,6 +457,9 @@ $('clearBtn').onclick=()=>{
   if(editing!==null){toast('Edit cancelled - order removed');}
   editing=null;state=blank(state.group);$('other').value=$('note').value=$('po').value='';persist();renderAll();toast('Cleared (the list stays)');
 };
+
+document.addEventListener('focusin',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))document.body.classList.add('kb');});
+document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName))document.body.classList.remove('kb');},60));
 
 function renderAll(){renderGroups();renderCustomers();renderLines();renderPicker();renderOrders();renderBar();
   $('po').value=state.po||'';$('other').value=state.other||'';$('note').value=state.note||'';}
