@@ -66,8 +66,6 @@ details textarea{margin-top:5px}
 .ln .t{flex:1;min-width:0;font-size:13px}
 .ln .t small{display:block;color:var(--teal);font-size:11px}
 .picker{margin-top:6px;background:var(--s1);border:1px solid var(--b2);border-radius:var(--r);padding:6px}
-.crumb{display:flex;align-items:center;gap:4px;white-space:nowrap;font-weight:800;color:var(--amber);font-size:13px}
-.crumb button{border:0;background:var(--s3);border-radius:6px;padding:4px 7px;color:var(--muted);font-weight:800}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .chips:empty{display:none}
 .chips .c{border:1px solid var(--b2);background:var(--s2);border-radius:7px;padding:8px 11px;font-weight:700;font-size:13px}
@@ -86,13 +84,34 @@ details textarea{margin-top:5px}
 .quick button{flex:1;border:1px solid var(--b1);background:var(--s2);border-radius:8px;padding:9px 0;font-weight:800;font-size:13px;color:var(--teal);touch-action:manipulation}
 .quick .ok{flex:1.6;border:0;background:var(--blue);color:#fff;font-size:14px}
 .inord{font-size:11px;color:var(--amber);margin-top:5px}
-.crumb .cp{background:none;color:var(--amber);padding:4px 2px;border-radius:0;font-size:13px}
-.crumb .sep{color:var(--muted)}
 .chips .c{min-height:40px}
 .ln .sb{flex:none;width:34px;height:32px;border-radius:7px;border:1px solid var(--b1);background:var(--s2);font-size:19px;font-weight:800;color:var(--blue);touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .ln .sb.mn{color:var(--red)}
 .ln .qv{flex:none;width:54px;height:32px;text-align:center;padding:2px;font-weight:800;color:var(--teal)}
 /* while the phone keyboard is open, hide the bottom bar so it does not sit on top of what you type */
+/* product lists (dropdowns) */
+.sel{font:inherit;color:var(--txt);background:var(--s2);border:1px solid var(--b2);border-radius:var(--r);padding:9px 8px;width:100%;font-weight:700;min-height:42px}
+.sel.pf{font-size:15px;color:var(--amber)}
+.srow{display:flex;gap:6px;margin-top:6px}.srow .sel{flex:1;min-width:0}
+.nrow{display:flex;gap:6px;align-items:flex-start;margin-top:6px}
+.nrow .qnote,.nrow .onote{flex:1;margin-top:0;min-width:0}
+.nrow .sel.ns{width:auto;flex:none;max-width:42%;font-size:12px;color:var(--teal);min-height:36px;padding:7px 4px}
+#noteSel{flex:none;display:flex}
+#noteSel .sel.ns{max-width:none;width:118px}
+.nrow .onote{min-height:40px}
+.szrow{display:flex;gap:6px;align-items:center;margin-top:5px}
+.szrow b{width:48px;color:var(--amber);font-size:15px}
+.szrow .st{flex:none;width:46px;height:40px;border-radius:9px;border:1px solid var(--b2);background:var(--s3);font-size:22px;font-weight:800;color:var(--blue);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.szrow .st.mn{color:var(--red)}
+.szrow input{flex:1;min-width:0;height:40px;text-align:center;font-size:18px;font-weight:800;padding:4px}
+.okw{width:100%;margin-top:6px;border:0;background:var(--blue);color:#fff;border-radius:8px;padding:12px;font-weight:800;font-size:14px}
+.picker .hd{font-size:10px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:8px}
+.usual{margin-top:6px}
+.usual .hd{font-size:10px;font-weight:800;color:var(--amber);text-transform:uppercase;letter-spacing:.05em;margin-top:4px}
+.usual .chips{margin-top:4px}
+.usual .chips .c{padding:7px 9px;font-size:12px;min-height:34px}
+.last{display:block;width:100%;text-align:left;border:1px dashed var(--teal);background:#0f2a2a;color:var(--teal);border-radius:var(--r);padding:8px 9px;font-weight:800;font-size:13px}
+.last small{display:block;font-weight:600;color:var(--muted);font-size:11px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.kb{padding-bottom:0}
 body.kb .bar{display:none}
 
@@ -154,12 +173,12 @@ body.kb .bar{display:none}
   <div id="olist" class="olist"></div>
 
   <div id="lines" class="lines"></div>
+  <div id="usual" class="usual" hidden></div>
   <div class="picker">
-    <div class="row"><input id="prodSearch" placeholder="Product… (type 2 letters)" autocomplete="off" spellcheck="false"><div id="crumb" class="crumb" hidden></div></div>
-    <div id="pick" class="chips"></div>
+    <div id="pick"></div>
   </div>
 
-  <textarea id="note" class="onote" rows="1" placeholder="📝 Note for the whole order (e.g. Company pick up)"></textarea>
+  <div class="nrow"><textarea id="note" class="onote" rows="1" placeholder="📝 Note for the whole order"></textarea><span id="noteSel"></span></div>
   <details id="moreBox">
     <summary>➕ Item not in the list</summary>
     <textarea id="other" rows="2" placeholder="One per line (e.g. 5 kg breast big size)"></textarea>
@@ -207,7 +226,8 @@ const fmt=n=>(Math.round(n*1000)/1000).toString();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200);}
 
-let LISTS={customers:load('customers')||[],families:(load('lists')||{}).families||SAMPLE.families};
+const _L=load('lists')||{};
+let LISTS={customers:load('customers')||[],families:_L.families||SAMPLE.families,notes:_L.notes,order_notes:_L.order_notes};
 const blank=g=>({group:g||load('group')||'Next Day',customer:null,lines:[],other:'',po:'',note:''});
 const fix=o=>{if(!Array.isArray(o.lines))o.lines=[];delete o.qty;delete o.extra;return o;};
 let state=fix(Object.assign(blank(),load('draft')||{}));
@@ -236,7 +256,7 @@ function renderGroups(){
       state.group=g;const before=state.lines.length;
       state.lines=state.lines.filter(l=>!l.groups||l.groups.includes(g));
       if(before>state.lines.length) toast((before-state.lines.length)+' item(s) removed: not in '+g);
-      pk={fam:null,opt:null,size:null};
+      pkReset();
       persist();renderAll();
     };
     $('groups').appendChild(b);
@@ -283,53 +303,93 @@ function renderDrop(){
   box.hidden=false;
 }
 
-/* ---------- products: search -> family -> option -> size -> quantity ---------- */
-let pk={fam:null,opt:null,size:null};
-function famMatches(q){
-  const tk=toks(q),fams=LISTS.families.filter(f=>inGroup(f,state.group));
-  if(!tk.length){const use=load('use')||{};return fams.slice().sort((a,b)=>(use[b.name]||0)-(use[a.name]||0));}   // all products, most used first
-  return fams.map(f=>({f,s:tokScore([f.name,...String(f.ar||'').split(/\s+/),...f.options.map(o=>o.product)],tk).best})).filter(x=>x.s>=0).sort((a,b)=>a.s-b.s).map(x=>x.f);
+/* ---------- products: product list -> pack (kg / tray…) -> detail (BL-SL…) -> quantity ---------- */
+let pk={fam:null,pack:null,cut:null};
+const pkReset=()=>{pk={fam:null,pack:null,cut:null};};
+const NOTES_DEF=['small size','big size','in tray','without skin','without neck','cleaned'];
+const ONOTES_DEF=['Company pick up','Urgent','Morning delivery'];
+const notesList=()=>LISTS.notes||NOTES_DEF, onotesList=()=>LISTS.order_notes||ONOTES_DEF;
+/* each option of a family = a pack (kg, 500 tray, Pieces, Carton…) + a detail (Normal, BL-SL, BL-SO, SL, with bone…) */
+function packCut(o){
+  const L=String(o.label||'').trim();
+  if(o.unit==='trays'){const m=L.match(/\d{3,4}/);return {pack:(m?m[0]+' tray':'tray'),cut:L.replace(/\d{3,4}/,'').replace(/\btrays?\b/i,'').trim()};}
+  if(o.unit==='kg')return {pack:'kg',cut:/^kg$/i.test(L)?'':L};
+  return {pack:L,cut:''};
 }
-function chip(html,fn,cls){const b=document.createElement('button');b.className='c'+(cls?' '+cls:'');b.innerHTML=html;b.onmousedown=e=>e.preventDefault();b.onclick=fn;return b;}
+const uniq=a=>[...new Set(a)];
+const packsOf=f=>uniq(f.options.map(o=>packCut(o).pack));
+const cutsOf=(f,p)=>{const c=uniq(f.options.filter(o=>packCut(o).pack===p).map(o=>packCut(o).cut));return c.includes('')?[''].concat(c.filter(x=>x)):c;};
+const optOf=(f,p,c)=>f.options.find(o=>{const x=packCut(o);return x.pack===p&&x.cut===c;});
+function setFam(f,o){
+  if(!f){pkReset();return;}
+  if(o){const x=packCut(o);pk={fam:f,pack:x.pack,cut:x.cut};return;}
+  const p=packsOf(f)[0];pk={fam:f,pack:p,cut:cutsOf(f,p)[0]};
+}
+function mkSelect(cls,first,items,cur,onch){
+  const s=document.createElement('select');s.className='sel '+(cls||'');
+  s.innerHTML=(first?'<option value="">'+esc(first)+'</option>':'')+items.map(([v,t])=>'<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(t)+'</option>').join('');
+  s.onchange=()=>onch(s.value);return s;
+}
+function noteRow(box,list,ph){
+  const w=document.createElement('div');w.className='nrow';
+  const inp=document.createElement('input');inp.className='qnote';inp.placeholder=ph;inp.enterKeyHint='done';inp.autocomplete='off';
+  w.appendChild(inp);w.appendChild(presetSel(list,inp,null));box.appendChild(w);return inp;
+}
+function presetSel(list,target,after){            // a list of ready notes: picking one adds it to the note
+  const sel=mkSelect('ns','＋ note ▾',list.map(n=>[n,n]),null,v=>{
+    if(v){const t=target.value.trim();if(!t.toLowerCase().split(/,\s*/).includes(v.toLowerCase()))target.value=(t?t+', ':'')+v;if(after)after();}
+    sel.value='';
+  });
+  return sel;
+}
 function renderPicker(){
-  const box=$('pick'),cr=$('crumb');box.innerHTML='';
-  const f=pk.fam,o=pk.opt;
-  $('prodSearch').hidden=!!f;cr.hidden=!f;
-  if(f){cr.innerHTML='';
-    const step=(txt,fn)=>{const b=document.createElement('button');b.className='cp';b.textContent=txt;b.onmousedown=e=>e.preventDefault();
-      if(fn)b.onclick=()=>{fn();renderPicker();};else b.disabled=true;cr.appendChild(b);};
-    const sep=()=>cr.insertAdjacentHTML('beforeend','<span class="sep">›</span>');
-    step(f.name,(o&&f.options.length>1)?()=>{pk.opt=null;pk.size=null;}:null);   // tap the family = pick another option
-    if(o&&f.options.length>1){sep();step(o.label,(pk.size)?()=>{pk.size=null;}:null);}
-    if(pk.size){sep();step(pk.size,null);}
-    const x=document.createElement('button');x.textContent='✕';x.onclick=()=>{pk={fam:null,opt:null,size:null};$('prodSearch').value='';renderPicker();};cr.appendChild(x);}
-  if(!f){
-    const q=$('prodSearch').value.trim(),list=famMatches(q);
-    if(q&&!list.length){box.innerHTML='<div class="empty">No product - write it under ➕ Other items</div>';return;}
-    if(!q)box.insertAdjacentHTML('beforeend','<div class="hd">Tap a product (most used first) - or type to search</div>');
-    list.forEach(fm=>box.appendChild(chip(esc(fm.name),()=>{pk={fam:fm,opt:fm.options.length===1?fm.options[0]:null,size:null};renderPicker();})));
-    return;
+  const box=$('pick');box.innerHTML='';
+  const fams=LISTS.families.filter(f=>inGroup(f,state.group)),f=pk.fam;
+  box.appendChild(mkSelect('pf','🍗 Choose product ▾',fams.map(x=>[x.name,x.name+(x.ar?'  ·  '+String(x.ar).split(/\s+/)[0]:'')]),f&&f.name,v=>{setFam(fams.find(x=>x.name===v));renderPicker();}));
+  if(!f)return;
+  const packs=packsOf(f),cuts=cutsOf(f,pk.pack);
+  if(packs.length>1||cuts.length>1){
+    const r=document.createElement('div');r.className='srow';
+    if(packs.length>1)r.appendChild(mkSelect('pp','',packs.map(p=>[p,p]),pk.pack,v=>{pk.pack=v;pk.cut=cutsOf(f,v)[0];renderPicker();}));
+    if(cuts.length>1)r.appendChild(mkSelect('pc','',cuts.map(c=>[c,c||'Normal']),pk.cut,v=>{pk.cut=v;renderPicker();}));
+    box.appendChild(r);
   }
-  if(!o){f.options.forEach(op=>box.appendChild(chip(esc(op.label)+(/kg|tray/i.test(op.label)||op.unit===op.label?'':'<small>'+esc(op.unit)+'</small>'),()=>{pk.opt=op;renderPicker();})));return;}
-  if(o.sizes&&!pk.size){box.insertAdjacentHTML('beforeend','<div class="hd">Size</div>');
-    o.sizes.forEach(s=>box.appendChild(chip(esc(s),()=>{pk.size=s;renderPicker();},'sz')));return;}
-  const row=document.createElement('div');row.className='qrow';
-  row.innerHTML='<button class="st mn" aria-label="minus">−</button><input id="qIn" inputmode="decimal" enterkeyhint="done" placeholder="0" autocomplete="off"><button class="st" aria-label="plus">+</button><span class="u">'+esc(o.unit)+'</span>';
-  box.appendChild(row);
-  const quick=document.createElement('div');quick.className='quick';
-  quick.innerHTML='<button>+5</button><button>+10</button><button>+50</button><button class="ok">Add ✓</button>';
-  box.appendChild(quick);
-  const product=o.template?o.template.replace('{size}',pk.size):o.product,had=state.lines.filter(l=>l.product===product);
-  if(had.length)box.insertAdjacentHTML('beforeend','<div class="inord">Already in this order: '+esc(had.map(l=>fmt(l.qty)).join(' + '))+' '+esc(o.unit)+' - adding puts it on top</div>');
-  const nt=document.createElement('input');nt.className='qnote';nt.placeholder='📝 Note for this product (optional - e.g. in tray, without neck)';nt.enterKeyHint='done';box.appendChild(nt);
+  const o=optOf(f,pk.pack,pk.cut);if(!o)return;
+  if(o.sizes)renderSizes(box,f,o);else renderQty(box,f,o);
+  setTimeout(()=>$('pick').parentNode.scrollIntoView({block:'nearest',behavior:'smooth'}),30);
+}
+function stepper(cls,onAdd){        // − [number] +   (press and hold repeats; the keyboard opens only if you tap the number)
+  const row=document.createElement('div');row.className=cls;
+  row.innerHTML='<button class="st mn" aria-label="minus">−</button><input inputmode="decimal" enterkeyhint="done" placeholder="0" autocomplete="off"><button class="st" aria-label="plus">+</button>';
   const inp=row.querySelector('input'),val=()=>+inp.value.replace(',','.')||0;
   const bump=d=>{inp.value=fmt(Math.max(0,Math.round((val()+d)*1000)/1000))||'';};
   const [mn,pl]=row.querySelectorAll('.st');hold(mn,()=>bump(-1));hold(pl,()=>bump(1));
-  quick.querySelectorAll('button:not(.ok)').forEach(b=>hold(b,()=>bump(+b.textContent.slice(1)),true));
-  const add=()=>addLine(val(),nt.value.trim());
-  quick.querySelector('.ok').onclick=add;inp.onkeydown=e=>{if(e.key==='Enter')add();};nt.onkeydown=e=>{if(e.key==='Enter')add();};
-  inp.onfocus=()=>inp.select();
-  setTimeout(()=>$('pick').parentNode.scrollIntoView({block:'nearest',behavior:'smooth'}),30);   // no keyboard pops up by itself: use − / + or tap the number to type
+  inp.onfocus=()=>inp.select();inp.onkeydown=e=>{if(e.key==='Enter')onAdd();};
+  return {row,inp,val,bump};
+}
+function alreadyNote(box,products,unit){
+  const had=state.lines.filter(l=>products.includes(l.product));
+  if(had.length)box.insertAdjacentHTML('beforeend','<div class="inord">Already in this order: '+esc(had.map(l=>fmt(l.qty)+' '+l.product).join(', '))+' - adding puts it on top</div>');
+}
+function renderQty(box,f,o){
+  const add=()=>{if(addItem(f,o,null,s.val(),nt.value.trim()))afterAdd();};
+  const s=stepper('qrow',add);s.row.insertAdjacentHTML('beforeend','<span class="u">'+esc(o.unit)+'</span>');s.inp.id='qIn';box.appendChild(s.row);
+  const quick=document.createElement('div');quick.className='quick';
+  quick.innerHTML='<button>+5</button><button>+10</button><button>+50</button><button class="ok">Add ✓</button>';box.appendChild(quick);
+  quick.querySelectorAll('button:not(.ok)').forEach(b=>hold(b,()=>s.bump(+b.textContent.slice(1)),true));
+  quick.querySelector('.ok').onclick=add;
+  alreadyNote(box,[o.product],o.unit);
+  const nt=noteRow(box,notesList(),'📝 Note for this product (optional)');nt.onkeydown=e=>{if(e.key==='Enter')add();};
+}
+function renderSizes(box,f,o){      // all sizes at once: fill the ones you need, then Add ✓
+  box.insertAdjacentHTML('beforeend','<div class="hd">'+esc(o.unit)+' per size - fill what you need</div>');
+  const rows=o.sizes.map(sz=>{const s=stepper('szrow',()=>add());s.row.insertAdjacentHTML('afterbegin','<b>'+esc(sz)+'</b>');box.appendChild(s.row);return [sz,s];});
+  const nt=noteRow(box,notesList(),'📝 Note for these (optional)');
+  const ok=document.createElement('button');ok.className='okw';ok.textContent='Add ✓';box.appendChild(ok);
+  const add=()=>{const got=rows.filter(([,s])=>s.val()>0);if(!got.length){toast('Write the quantity');return;}
+    got.forEach(([sz,s])=>addItem(f,o,sz,s.val(),nt.value.trim(),true));toast(got.length+' size(s) added');afterAdd();};
+  ok.onclick=add;
+  alreadyNote(box,o.sizes.map(sz=>o.template.replace('{size}',sz)),o.unit);
 }
 /* press = 1 step; keep pressing = repeats faster (the keyboard does not open) */
 function hold(btn,fn,once){
@@ -338,16 +398,55 @@ function hold(btn,fn,once){
   btn.onpointerup=btn.onpointerleave=btn.onpointercancel=stop;
   btn.oncontextmenu=e=>e.preventDefault();btn.onclick=e=>e.preventDefault();
 }
-function addLine(q,note){
-  if(!(q>0)){toast('Write the quantity');return;}
-  const f=pk.fam,o=pk.opt,product=o.template?o.template.replace('{size}',pk.size):o.product;
-  const same=state.lines.find(l=>l.product===product);
-  if(same&&(same.extra||'')===(note||'')){same.qty=Math.round((same.qty+q)*1000)/1000;toast(product+': now '+fmt(same.qty));}
-  else state.lines.push(Object.assign({product,prefix:o.prefix||'',unit:o.unit,qty:q,groups:f.groups},note?{extra:note}:{}));
+function addItem(f,o,size,q,note,quiet){
+  if(!(q>0)){toast('Write the quantity');return false;}
+  const product=o.template?o.template.replace('{size}',size):o.product;
+  const same=state.lines.find(l=>l.product===product&&(l.extra||'')===(note||''));
+  if(same){same.qty=Math.round((same.qty+q)*1000)/1000;if(!quiet)toast(product+': now '+fmt(same.qty));}
+  else state.lines.push(Object.assign({product,prefix:o.prefix||'',unit:o.unit,qty:q,groups:f.groups,fam:f.name,opt:o.label},size?{size}:{},note?{extra:note}:{}));
   const use=load('use')||{};use[f.name]=(use[f.name]||0)+1;save('use',use);
-  pk={fam:null,opt:null,size:null};$('prodSearch').value='';
-  persist();renderLines();renderPicker();renderBar();if(document.activeElement)document.activeElement.blur();
+  return true;
 }
+function afterAdd(){
+  pkReset();persist();renderLines();renderPicker();renderUsual();renderBar();
+  if(document.activeElement)document.activeElement.blur();
+}
+
+/* ---------- this customer: same as last order + the products he usually takes ---------- */
+function remember(o){                 // called when an order is put in the list
+  const h=load('hist')||{},c=h[o.customer]||{use:{}};
+  c.last={lines:o.lines.map(l=>Object.assign({},l)),group:o.group,at:new Date().toISOString().slice(0,10)};
+  o.lines.forEach(l=>{if(!l.fam)return;const u=c.use[l.product]||{n:0};c.use[l.product]={n:u.n+1,fam:l.fam,opt:l.opt,unit:l.unit};});
+  h[o.customer]=c;
+  const names=Object.keys(h);if(names.length>400)delete h[names[0]];
+  save('hist',h);
+}
+function renderUsual(){
+  const box=$('usual');box.innerHTML='';
+  const c=state.customer&&(load('hist')||{})[state.customer];
+  if(!c){box.hidden=true;return;}
+  if(!state.lines.length&&c.last&&c.last.lines.length){
+    const b=document.createElement('button');b.className='last';
+    b.innerHTML='↺ Same as last order <small>('+esc(c.last.at)+' · '+esc(c.last.lines.map(l=>fmt(l.qty)+' '+l.product).join(', '))+')</small>';
+    b.onclick=()=>{
+      const ls=c.last.lines.filter(l=>!l.groups||l.groups.includes(state.group)).map(l=>Object.assign({},l));
+      if(!ls.length){toast('Last order was not for '+state.group);return;}
+      state.lines=ls;persist();renderLines();renderUsual();renderBar();toast('Filled - change the numbers with − / +');
+    };
+    box.appendChild(b);
+  }
+  const top=Object.entries(c.use||{}).sort((a,b)=>b[1].n-a[1].n).map(([p,u])=>{
+    const f=LISTS.families.find(x=>x.name===u.fam&&inGroup(x,state.group)),o=f&&f.options.find(x=>x.label===u.opt);return o?{p,f,o}:null;
+  }).filter(Boolean).filter((x,i,a)=>a.findIndex(y=>y.o===x.o)===i).slice(0,8);
+  if(top.length){
+    box.insertAdjacentHTML('beforeend','<div class="hd">⭐ Usual for '+esc(state.customer)+'</div>');
+    const ch=document.createElement('div');ch.className='chips';
+    top.forEach(x=>ch.appendChild(chip(esc(x.o.template?x.o.template.replace(' {size}','').replace('{size}','')+' (sizes)':x.p),()=>{setFam(x.f,x.o);renderPicker();})));
+    box.appendChild(ch);
+  }
+  box.hidden=!box.children.length;
+}
+function chip(html,fn,cls){const b=document.createElement('button');b.className='c'+(cls?' '+cls:'');b.innerHTML=html;b.onmousedown=e=>e.preventDefault();b.onclick=fn;return b;}
 function renderLines(){
   const box=$('lines');box.innerHTML='';
   state.lines.forEach((l,i)=>{
@@ -362,7 +461,7 @@ function renderLines(){
     qv.onkeydown=e=>{if(e.key==='Enter')qv.blur();};
     ed.onclick=()=>{const v=prompt('Note for this product (e.g. in tray, without neck, big size)',l.extra||'');if(v===null)return;
       if(v.trim())l.extra=v.trim();else delete l.extra;persist();renderLines();};
-    del.onclick=()=>{state.lines.splice(i,1);persist();renderLines();renderBar();};
+    del.onclick=()=>{state.lines.splice(i,1);persist();renderLines();renderUsual();renderBar();};
     box.appendChild(r);
   });
 }
@@ -377,13 +476,19 @@ function renderOrders(){
     const c=document.createElement('div');c.className='ocard'+(o.sent?' sent':'');
     c.innerHTML='<div class="ohead"><span class="tag">'+esc(o.group)+'</span><b>'+esc(o.customer)+(o.po?' · PO '+esc(o.po):'')+'</b>'
       +(o.sent?'<span class="tag" style="color:var(--green)">sent ✓</span>':'')
-      +'<button class="ib go">Send</button><button class="ib">Edit</button><button class="ib del">✕</button></div>'
+      +'<button class="ib go">Send</button><button class="ib">Edit</button><button class="ib">Copy</button><button class="ib del">✕</button></div>'
       +'<div class="ol">'+esc(linesOf(o).join(' · '))+(o.note?' · '+esc(o.note):'')+'</div>';
-    const [go,ed,del]=c.querySelectorAll('button');
+    const [go,ed,cp,del]=c.querySelectorAll('button');
     go.onclick=()=>openSender([i]);
+    cp.onclick=()=>{                       // same products for another customer (e.g. another branch)
+      if(state.customer&&linesOf(state).length&&!confirm('The order you are writing now is not added yet. Replace it?'))return;
+      if(editing!==null){toast('Finish the order you are editing first');return;}
+      state=blank(o.group);state.lines=JSON.parse(JSON.stringify(o.lines||[]));state.other=o.other||'';state.note=o.note||'';
+      pkReset();persist();renderAll();window.scrollTo({top:0});toast('Copied - now pick the customer');setTimeout(()=>$('custSearch').focus(),60);
+    };
     ed.onclick=()=>{
       if(state.customer&&linesOf(state).length&&!confirm('The order you are writing now is not added yet. Replace it?'))return;
-      state=fix(Object.assign(blank(o.group),JSON.parse(JSON.stringify(o))));delete state.sent;pk={fam:null,opt:null,size:null};
+      state=fix(Object.assign(blank(o.group),JSON.parse(JSON.stringify(o))));delete state.sent;pkReset();
       orders.splice(i,1);editing=i;persist();renderAll();window.scrollTo({top:0});toast('Editing - press ＋ Add order to put it back');
     };
     del.onclick=()=>{if(confirm('Remove the order of '+o.customer+'?')){orders.splice(i,1);persist();renderOrders();renderBar();}};
@@ -393,9 +498,9 @@ function renderOrders(){
 function addOrder(){
   if(!state.customer){toast('Pick a customer');return false;}
   if(!linesOf(state).length){toast('Add at least one product');return false;}
-  const o=JSON.parse(JSON.stringify(state));o.sent=false;
+  const o=JSON.parse(JSON.stringify(state));o.sent=false;remember(o);
   if(editing!==null&&editing<=orders.length){orders.splice(editing,0,o);}else orders.push(o);
-  editing=null;state=blank(state.group);pk={fam:null,opt:null,size:null};$('other').value=$('note').value=$('po').value='';$('prodSearch').value='';$('moreBox').open=false;
+  editing=null;state=blank(state.group);pkReset();$('other').value=$('note').value=$('po').value='';$('moreBox').open=false;
   persist();renderAll();window.scrollTo({top:0});toast(o.customer+' added ('+orders.length+')');
   return true;
 }
@@ -461,16 +566,17 @@ $('clearBtn').onclick=()=>{
 document.addEventListener('focusin',e=>{if(/^(INPUT|TEXTAREA)$/.test(e.target.tagName))document.body.classList.add('kb');});
 document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!a||!/^(INPUT|TEXTAREA)$/.test(a.tagName))document.body.classList.remove('kb');},60));
 
-function renderAll(){renderGroups();renderCustomers();renderLines();renderPicker();renderOrders();renderBar();
+function renderAll(){renderGroups();renderCustomers();renderLines();renderUsual();renderPicker();renderOrders();renderBar();renderNoteSel();
   $('po').value=state.po||'';$('other').value=state.other||'';$('note').value=state.note||'';}
 
 $('custSearch').oninput=renderDrop;$('custSearch').onfocus=renderDrop;
 $('custSearch').onblur=()=>setTimeout(()=>{$('custList').hidden=true;},150);
 $('custChange').onclick=()=>{state.customer=null;persist();renderAll();setTimeout(()=>$('custSearch').focus(),50);};
-$('prodSearch').oninput=renderPicker;
 $('po').oninput=e=>{state.po=e.target.value;persist();};
 $('other').oninput=e=>{state.other=e.target.value;persist();renderBar();};
 $('note').oninput=e=>{state.note=e.target.value;persist();};
+function renderNoteSel(){const n=$('note'),w=$('noteSel');w.innerHTML='';
+  w.appendChild(presetSel(onotesList(),n,()=>{state.note=n.value;persist();}));}
 
 /* ---------- customers from Odoo (through Firebase, behind the PIN) + products from lists.json ---------- */
 async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
@@ -507,7 +613,8 @@ $('listInfo').onclick=()=>{if(confirm('Change the PIN on this phone?')){save('pi
 
 renderAll();showInfo();
 fetch('lists.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{
-  if(!Array.isArray(j.families))throw 0;LISTS.families=j.families;save('lists',{families:j.families});if(!pk.fam)renderPicker();   // never redraw while a product is being entered
+  if(!Array.isArray(j.families))throw 0;LISTS.families=j.families;if(Array.isArray(j.notes))LISTS.notes=j.notes;if(Array.isArray(j.order_notes))LISTS.order_notes=j.order_notes;
+  save('lists',{families:j.families,notes:LISTS.notes,order_notes:LISTS.order_notes});renderNoteSel();renderUsual();if(!pk.fam)renderPicker();   // never redraw while a product is being entered
 }).catch(()=>{});
 if(load('pin'))refreshCustomers();else askPin();
 </script>

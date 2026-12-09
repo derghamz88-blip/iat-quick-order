@@ -1,5 +1,18 @@
 {
- "_help": "Products for IAT Quick Order, by family. Search finds the family (name or ar words), then you pick an option (and a size if it has sizes). product = text written in the message; prefix = word after the quantity (kg, ctn, trays or empty); unit = what the app shows; template + sizes = the size is put in {size}. groups = Fresh / Next Day / Tender. Customers come from Odoo (Reference) through Firebase, behind the PIN.",
+ "_help": "Products for IAT Quick Order, by family. Search finds the family (name or ar words), then you pick an option (and a size if it has sizes). product = text written in the message; prefix = word after the quantity (kg, ctn, trays or empty); unit = what the app shows; template + sizes = the size is put in {size}. groups = Fresh / Next Day / Tender. Customers come from Odoo (Reference) through Firebase, behind the PIN. notes = ready notes for one product (the '+ note' list), order_notes = ready notes for the whole order: add or remove words here, no code change.",
+ "notes": [
+  "small size",
+  "big size",
+  "in tray",
+  "without skin",
+  "without neck",
+  "cleaned"
+ ],
+ "order_notes": [
+  "Company pick up",
+  "Urgent",
+  "Morning delivery"
+ ],
  "families": [
   {
    "name": "Chicken",
