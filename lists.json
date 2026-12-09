@@ -1,5 +1,5 @@
 {
- "_help": "Products for IAT Quick Order, by family. Search finds the family (name or ar words), then you pick an option (and a size if it has sizes). product = text written in the message; prefix = word after the quantity (kg, ctn, trays or empty); unit = what the app shows; template + sizes = the size is put in {size}. groups = Fresh / Next Day / Tender. Customers come from Odoo (Reference) through Firebase, behind the PIN. notes = ready notes for one product (the '+ note' list), order_notes = ready notes for the whole order: add or remove words here, no code change.",
+ "_help": "Products for IAT Quick Order, by family. Search finds the family (name or ar words), then you pick an option (and a size if it has sizes). product = text written in the message; prefix = word after the quantity (kg, ctn, trays or empty); unit = what the app shows; template + sizes = the size is put in {size}. groups = Fresh / Next Day / Tender. Customers come from Odoo (Reference) through Firebase, behind the PIN. notes = ready notes for one product (the '+ note' list), order_notes = ready notes for the whole order: add or remove words here, no code change. cat = the small heading the product sits under. pack / cut (optional) = force the two button rows (e.g. Tender: pack Zaki, sizes 400/450/500).",
  "notes": [
   "small size",
   "big size",
@@ -17,6 +17,7 @@
   {
    "name": "Chicken",
    "ar": "دجاج فروج",
+   "cat": "Main",
    "options": [
     {
      "label": "kg",
@@ -65,6 +66,7 @@
   {
    "name": "Breast",
    "ar": "صدر",
+   "cat": "Main",
    "options": [
     {
      "label": "kg",
@@ -93,6 +95,7 @@
   {
    "name": "Whole Legs",
    "ar": "افخاذ كاملة ارجل legs",
+   "cat": "Main",
    "options": [
     {
      "label": "kg",
@@ -151,6 +154,7 @@
   {
    "name": "Thigh",
    "ar": "فخذ وراك",
+   "cat": "Main",
    "options": [
     {
      "label": "kg",
@@ -209,6 +213,7 @@
   {
    "name": "Drumsticks",
    "ar": "دبوس drum",
+   "cat": "Main",
    "options": [
     {
      "label": "kg",
@@ -243,6 +248,7 @@
   {
    "name": "Wings",
    "ar": "جناح اجنحة",
+   "cat": "Main",
    "options": [
     {
      "label": "kg",
@@ -265,6 +271,7 @@
   {
    "name": "Liver",
    "ar": "كبدة",
+   "cat": "Offal",
    "options": [
     {
      "label": "kg",
@@ -293,6 +300,7 @@
   {
    "name": "Gizzard",
    "ar": "قوانص",
+   "cat": "Offal",
    "options": [
     {
      "label": "kg",
@@ -315,6 +323,7 @@
   {
    "name": "Heart",
    "ar": "قلوب",
+   "cat": "Offal",
    "options": [
     {
      "label": "kg",
@@ -337,6 +346,7 @@
   {
    "name": "Minced",
    "ar": "مفروم mince",
+   "cat": "Parts",
    "options": [
     {
      "label": "kg",
@@ -359,6 +369,7 @@
   {
    "name": "Bone",
    "ar": "عظم",
+   "cat": "Offal",
    "options": [
     {
      "label": "kg",
@@ -375,6 +386,7 @@
   {
    "name": "Skin",
    "ar": "جلد",
+   "cat": "Offal",
    "options": [
     {
      "label": "kg",
@@ -391,6 +403,7 @@
   {
    "name": "Neck",
    "ar": "رقبة",
+   "cat": "Offal",
    "options": [
     {
      "label": "kg",
@@ -407,6 +420,7 @@
   {
    "name": "Kashra",
    "ar": "قشرة",
+   "cat": "Offal",
    "options": [
     {
      "label": "kg",
@@ -423,6 +437,7 @@
   {
    "name": "Tail",
    "ar": "ذيل",
+   "cat": "Offal",
    "options": [
     {
      "label": "kg",
@@ -439,6 +454,7 @@
   {
    "name": "Drumette",
    "ar": "",
+   "cat": "Parts",
    "options": [
     {
      "label": "kg",
@@ -455,6 +471,7 @@
   {
    "name": "Mix Chicken",
    "ar": "مكس",
+   "cat": "Parts",
    "options": [
     {
      "label": "kg",
@@ -471,6 +488,7 @@
   {
    "name": "Chicken BLW Wings",
    "ar": "",
+   "cat": "Parts",
    "options": [
     {
      "label": "kg",
@@ -487,6 +505,7 @@
   {
    "name": "Chicken shawarma",
    "ar": "شاورما",
+   "cat": "Parts",
    "options": [
     {
      "label": "kg",
@@ -503,6 +522,7 @@
   {
    "name": "Frozen",
    "ar": "مجمد فروزن FF",
+   "cat": "Frozen",
    "options": [
     {
      "label": "Whole chicken",
@@ -547,35 +567,43 @@
    ]
   },
   {
-   "name": "Tender breast",
-   "ar": "تندر",
+   "name": "Tender",
    "groups": [
     "Tender"
    ],
+   "ar": "تندر",
+   "cat": "Tender",
    "options": [
     {
      "label": "kg",
+     "pack": "kg",
      "product": "tender breast",
      "prefix": "kg",
      "unit": "kg"
     },
     {
-     "label": "400 tray",
-     "product": "tender breast 400",
+     "label": "Zaki",
+     "pack": "Zaki",
+     "template": "Zaki {size}gr",
      "prefix": "trays",
-     "unit": "trays"
+     "unit": "trays",
+     "sizes": [
+      "400",
+      "450",
+      "500"
+     ]
     },
     {
-     "label": "450 tray",
-     "product": "tender breast 450",
+     "label": "Chickenco",
+     "pack": "Chickenco",
+     "template": "Chickenco {size}gr",
      "prefix": "trays",
-     "unit": "trays"
-    },
-    {
-     "label": "500 tray",
-     "product": "tender breast 500",
-     "prefix": "trays",
-     "unit": "trays"
+     "unit": "trays",
+     "sizes": [
+      "400",
+      "450",
+      "500"
+     ]
     }
    ]
   }
