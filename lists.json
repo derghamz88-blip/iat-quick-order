@@ -1,5 +1,5 @@
 {
- "_help": "Products for IAT Quick Order, by family. Search finds the family (name or ar words), then you pick an option (and a size if it has sizes). product = text written in the message; prefix = word after the quantity (kg, ctn, trays or empty); unit = what the app shows; template + sizes = the size is put in {size}. groups = Fresh / Next Day / Tender. Customers come from Odoo (Reference) through Firebase, behind the PIN. notes = ready notes for one product (the '+ note' list), order_notes = ready notes for the whole order: add or remove words here, no code change. cat = the small heading the product sits under. pack / cut (optional) = force the two button rows (e.g. Tender: pack Zaki, sizes 400/450/500). packaging (optional, on an option) = packing / brand buttons (e.g. Al Jood); the choice is written in the line's ( ) note, which IAT Orders reads as a note.",
+ "_help": "Products for IAT Quick Order, by family. Search finds the family (name or ar words), then you pick an option (and a size if it has sizes). product = text written in the message; prefix = word after the quantity (kg, ctn, trays or empty); unit = what the app shows; template + sizes = the size is put in {size}. groups = Fresh / Next Day / Tender. Customers come from Odoo (Reference) through Firebase, behind the PIN. notes = ready notes for one product (the '+ note' list), order_notes = ready notes for the whole order: add or remove words here, no code change. cat = the small heading the product sits under. pack / cut (optional) = force the two button rows (e.g. Tender: pack Zaki, sizes 400/450/500). packaging (optional, on an option) = packing / brand buttons (e.g. Al Jood); the choice is written in the line's ( ) note, which IAT Orders reads as a note. Every product = an Excel name (production.xlsm DAta D4:D…). An Excel name that is not here shows by itself under 'More' (the laptop sends the Excel list with the customers); a product here that is no longer in Excel is hidden.",
  "notes": [
   "small size",
   "big size",
@@ -16,12 +16,24 @@
  "families": [
   {
    "name": "Chicken",
-   "ar": "دجاج فروج",
+   "ar": "دجاج فروج شاورما مسحب boneless",
    "cat": "Main",
    "options": [
     {
      "label": "kg",
      "product": "Chicken",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "BL-SO",
+     "product": "Chicken BL-SO",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "BL-SL",
+     "product": "Chicken BL-SL",
      "prefix": "kg",
      "unit": "kg"
     },
@@ -75,7 +87,7 @@
   },
   {
    "name": "Breast",
-   "ar": "صدر",
+   "ar": "صدر طاووق",
    "cat": "Main",
    "options": [
     {
@@ -93,6 +105,18 @@
     {
      "label": "with bone",
      "product": "BREAST WITH BONE",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "shawarma",
+     "product": "Breast shawarma",
+     "prefix": "kg",
+     "unit": "kg"
+    },
+    {
+     "label": "shish tawook",
+     "product": "Shish tawook",
      "prefix": "kg",
      "unit": "kg"
     }
@@ -242,12 +266,6 @@
      "product": "DRUM SL 500",
      "prefix": "",
      "unit": "trays"
-    },
-    {
-     "label": "BL/SL 500",
-     "product": "Drum Bl/Sl 500",
-     "prefix": "",
-     "unit": "trays"
     }
    ],
    "groups": [
@@ -292,12 +310,6 @@
     {
      "label": "500 tray",
      "product": "Liver 500",
-     "prefix": "",
-     "unit": "trays"
-    },
-    {
-     "label": "400 tray",
-     "product": "Liver 400",
      "prefix": "",
      "unit": "trays"
     }
@@ -462,23 +474,6 @@
    ]
   },
   {
-   "name": "Drumette",
-   "ar": "",
-   "cat": "Parts",
-   "options": [
-    {
-     "label": "kg",
-     "product": "Drumette",
-     "prefix": "kg",
-     "unit": "kg"
-    }
-   ],
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
    "name": "Mix Chicken",
    "ar": "مكس",
    "cat": "Parts",
@@ -513,23 +508,6 @@
    ]
   },
   {
-   "name": "Chicken shawarma",
-   "ar": "شاورما",
-   "cat": "Parts",
-   "options": [
-    {
-     "label": "kg",
-     "product": "Chicken shawarma",
-     "prefix": "kg",
-     "unit": "kg"
-    }
-   ],
-   "groups": [
-    "Fresh",
-    "Next Day"
-   ]
-  },
-  {
    "name": "Frozen",
    "ar": "مجمد فروزن FF",
    "cat": "Frozen",
@@ -544,36 +522,39 @@
      "label": "Breast",
      "product": "Breast Frozen",
      "prefix": "kg",
+     "unit": "kg",
+     "packaging": [
+      "12kg",
+      "15kg"
+     ]
+    },
+    {
+     "label": "Shawarma",
+     "product": "Frozen shawarma",
+     "prefix": "kg",
      "unit": "kg"
-    },
-    {
-     "label": "Legs 500",
-     "product": "Whole Legs 500 FF",
-     "prefix": "",
-     "unit": "trays"
-    },
-    {
-     "label": "Thigh 500",
-     "product": "Thigh 500 FF",
-     "prefix": "",
-     "unit": "trays"
-    },
-    {
-     "label": "Drum 500",
-     "product": "Drum 500 FF",
-     "prefix": "",
-     "unit": "trays"
-    },
-    {
-     "label": "Wings 500",
-     "product": "Wings 500 FF",
-     "prefix": "",
-     "unit": "trays"
     }
    ],
    "groups": [
     "Fresh",
     "Next Day"
+   ]
+  },
+  {
+   "name": "French fries",
+   "groups": [
+    "Fresh",
+    "Next Day"
+   ],
+   "ar": "بطاطا",
+   "cat": "Frozen",
+   "options": [
+    {
+     "label": "kg",
+     "product": "French fries",
+     "prefix": "kg",
+     "unit": "kg"
+    }
    ]
   },
   {
