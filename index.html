@@ -234,7 +234,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200);}
 
 const _L=load('lists')||{};
-let LISTS={customers:load('customers')||[],families:_L.families||SAMPLE.families,notes:_L.notes,order_notes:_L.order_notes};
+let LISTS={customers:load('customers')||[],families:_L.families||SAMPLE.families,notes:_L.notes,order_notes:_L.order_notes,xl:load('xl')};
 const blank=g=>({group:g||load('group')||'Next Day',customer:null,lines:[],other:'',po:'',note:''});
 const fix=o=>{if(!Array.isArray(o.lines))o.lines=[];delete o.qty;delete o.extra;return o;};
 let state=fix(Object.assign(blank(),load('draft')||{}));
@@ -313,6 +313,25 @@ function renderDrop(){
 /* ---------- products: product list -> pack (kg / tray…) -> detail (BL-SL…) -> quantity ---------- */
 let pk={fam:null,pack:null,cut:null},ddOpen=false;
 const pkReset=()=>{pk={fam:null,pack:null,cut:null};};
+/* product names = the Excel list (production.xlsm DAta, sent by the laptop with the customers).
+   lists.json gives the buttons; a product no longer in Excel is hidden, an Excel name not in lists.json shows by itself under "More". */
+let _famC=null;
+function allFams(){
+  const xl=LISTS.xl;
+  if(_famC&&_famC.xl===xl&&_famC.f===LISTS.families)return _famC.out;
+  let out=LISTS.families;
+  if(Array.isArray(xl)&&xl.length){
+    const have=new Set(xl.map(x=>x.toLowerCase()));
+    const keep=o=>o.template||!o.product||have.has(String(o.product).toLowerCase());
+    out=LISTS.families.map(f=>(f.groups||[]).includes('Tender')?f:Object.assign({},f,{options:f.options.filter(keep)})).filter(f=>f.options.length);
+    const used=new Set();LISTS.families.forEach(f=>f.options.forEach(o=>{if(o.product)used.add(String(o.product).toLowerCase());}));
+    xl.filter(x=>!used.has(x.toLowerCase())).forEach(x=>{
+      const tray=/\b\d{3}$/.test(x);
+      out.push({name:x,groups:['Fresh','Next Day'],cat:'More',options:[{label:tray?'tray':'kg',pack:tray?'tray':'kg',product:x,prefix:tray?'':'kg',unit:tray?'trays':'kg'}]});
+    });
+  }
+  _famC={xl,f:LISTS.families,out};return out;
+}
 const NOTES_DEF=['small size','big size','in tray','without skin','without neck','cleaned'];
 const ONOTES_DEF=['Company pick up','Urgent','Morning delivery'];
 const notesList=()=>LISTS.notes||NOTES_DEF, onotesList=()=>LISTS.order_notes||ONOTES_DEF;
@@ -354,7 +373,7 @@ function seg(items,cur,fn,label){        // a row of small buttons, one is chose
 }
 function renderPicker(){
   const box=$('pick');box.innerHTML='';
-  const fams=LISTS.families.filter(f=>inGroup(f,state.group));
+  const fams=allFams().filter(f=>inGroup(f,state.group));
   if(!pk.fam&&fams.length===1)setFam(fams[0]);          // one product only (Tender): open it straight away
   const f=pk.fam,cats=uniq(fams.map(x=>x.cat||''));
   // small drop-down list inside the page: one under the other, by heading; the rest of the page stays in view
@@ -463,7 +482,7 @@ function renderUsual(){
     box.appendChild(b);
   }
   const top=Object.entries(c.use||{}).sort((a,b)=>b[1].n-a[1].n).map(([p,u])=>{
-    const f=LISTS.families.find(x=>x.name===u.fam&&inGroup(x,state.group)),o=f&&f.options.find(x=>x.label===u.opt);return o?{p,f,o}:null;
+    const f=allFams().find(x=>x.name===u.fam&&inGroup(x,state.group)),o=f&&f.options.find(x=>x.label===u.opt);return o?{p,f,o}:null;
   }).filter(Boolean).filter((x,i,a)=>a.findIndex(y=>y.o===x.o)===i).slice(0,8);
   if(top.length){
     box.insertAdjacentHTML('beforeend','<div class="hd">⭐ Usual for '+esc(state.customer)+'</div>');
@@ -618,12 +637,18 @@ async function loadCustomers(pin){
   if((f.z||{}).booleanValue)t=await unzip(t);
   return JSON.parse(t);
 }
+function gotXl(j){                       // the Excel product names, when the laptop sends them
+  if(!Array.isArray(j.products)||!j.products.length)return;
+  const a=j.products.map(x=>String(x||'').trim()).filter(Boolean);
+  if(JSON.stringify(a)===JSON.stringify(LISTS.xl))return;
+  LISTS.xl=a;save('xl',a);if(!pk.fam)renderPicker();renderUsual();
+}
 function showInfo(){const u=load('cust_at');$('listInfo').innerHTML=LISTS.customers.length+' cust<br>'+(u?esc(u.slice(5,16)):'');}
 async function refreshCustomers(){
   const pin=load('pin');if(!pin)return;
   try{const j=await loadCustomers(pin);
     if(!j){save('pin',null);askPin('The PIN was changed - enter the new PIN.');return;}
-    LISTS.customers=j.customers||[];save('customers',LISTS.customers);save('cust_at',j.updated||'');showInfo();
+    LISTS.customers=j.customers||[];save('customers',LISTS.customers);save('cust_at',j.updated||'');gotXl(j);showInfo();
   }catch(e){showInfo();}
 }
 function askPin(m){$('pinBox').hidden=false;$('pinMsg').textContent=m||'';setTimeout(()=>$('pinIn').focus(),50);}
@@ -632,7 +657,7 @@ $('pinGo').onclick=async()=>{
   $('pinGo').disabled=true;$('pinMsg').textContent='Checking…';
   try{const j=await loadCustomers(pin);
     if(!j){$('pinMsg').textContent='Wrong PIN';return;}
-    save('pin',pin);LISTS.customers=j.customers||[];save('customers',LISTS.customers);save('cust_at',j.updated||'');
+    save('pin',pin);LISTS.customers=j.customers||[];save('customers',LISTS.customers);save('cust_at',j.updated||'');gotXl(j);
     $('pinBox').hidden=true;$('pinIn').value='';renderAll();showInfo();
   }catch(e){$('pinMsg').textContent='No internet - try again';}
   finally{$('pinGo').disabled=false;}
