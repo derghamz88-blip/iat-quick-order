@@ -39,6 +39,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 .drop button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--b1);background:none;padding:8px 9px}
 .drop button small{display:block;color:var(--muted);font-size:11px}
 .drop .sub{padding:8px 9px;color:var(--muted);font-size:12px}
+.drop .newc{color:var(--amber)}.drop .newc b{color:var(--txt)}
 #po{width:96px;flex:none}
 
 /* products */
@@ -291,7 +292,8 @@ function pickCustomer(name){
 function renderCustomers(){
   const picked=!!state.customer;
   $('custPicked').hidden=!picked;$('custSearch').hidden=picked;
-  if(picked){$('custName').textContent=state.customer;$('custList').hidden=true;}
+  if(picked){const isNew=LISTS.customers.length&&!LISTS.customers.some(c=>c.name===state.customer);
+    $('custName').textContent=(isNew?'🆕 ':'')+state.customer;$('custList').hidden=true;}
 }
 function renderDrop(){
   const box=$('custList'),q=$('custSearch').value.trim();box.innerHTML='';
@@ -302,12 +304,18 @@ function renderDrop(){
     box.insertAdjacentHTML('beforeend','<div class="sub">Recent</div>');rows=rec.map(n=>({c:{name:n}}));
   }else{
     rows=custMatches(q);
-    if(!rows.length){box.innerHTML='<div class="sub">'+(LISTS.customers.length?'No customer found - ask the office to add it in Odoo.':'No customer list yet - check the PIN / internet.')+'</div>';box.hidden=false;return;}
+    if(!rows.length)box.innerHTML='<div class="sub">'+(LISTS.customers.length?'No customer with this name.':'No customer list yet - check the PIN / internet.')+'</div>';
   }
   rows.forEach(r=>{const b=document.createElement('button');b.textContent=r.c.name;
     if(r.alias)b.insertAdjacentHTML('beforeend','<small>also: '+esc(r.alias)+'</small>');
     b.onmousedown=e=>e.preventDefault();b.onclick=()=>pickCustomer(r.c.name);box.appendChild(b);});
-  box.hidden=false;
+  const nm=q.replace(/\s+/g,' ').trim();
+  if(nm.length>=3&&!LISTS.customers.some(c=>norm(c.name)===norm(nm))){   // a customer who is not in Odoo yet: write the name as typed
+    const b=document.createElement('button');b.className='newc';
+    b.innerHTML='🆕 New customer: <b>'+esc(nm)+'</b><small>Not in Odoo yet - the office adds it (with a Reference) when the order comes in</small>';
+    b.onmousedown=e=>e.preventDefault();b.onclick=()=>{pickCustomer(nm);toast('🆕 New customer - check the spelling');};box.appendChild(b);
+  }
+  box.hidden=!box.children.length;
 }
 
 /* ---------- products: product list -> pack (kg / tray…) -> detail (BL-SL…) -> quantity ---------- */
