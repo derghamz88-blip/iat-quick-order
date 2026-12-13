@@ -39,6 +39,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 .drop button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--b1);background:none;padding:8px 9px}
 .drop button small{display:block;color:var(--muted);font-size:11px}
 .drop .sub{padding:8px 9px;color:var(--muted);font-size:12px}
+.drop .newc{color:var(--amber)}.drop .newc b{color:var(--txt)}
 #po{width:96px;flex:none}
 
 /* products */
@@ -248,7 +249,8 @@ function linesOf(o){
   return (o.lines||[]).filter(l=>l.qty>0).map(lineText).concat((o.other||'').split('\n').map(s=>s.trim()).filter(Boolean));
 }
 function messageOf(o){
-  const po=(o.po||'').trim(),L=[o.customer+(po?' (PO '+po+')':''),'',...linesOf(o)];
+  const po=(o.po||'').trim(),nw=o.newc&&!LISTS.customers.some(c=>c.name===o.customer);   // 🆕 = new customer, IAT Orders prints the name as written (no guessing)
+  const L=[(nw?'🆕 ':'')+o.customer+(po?' (PO '+po+')':''),'',...linesOf(o)];
   if((o.note||'').trim()){L.push('');L.push(o.note.trim());}
   return L.join('\n');
 }
@@ -283,15 +285,16 @@ function custMatches(q){
   for(const c of LISTS.customers){const {best,hit}=tokScore([c.name,...(c.aliases||[])],tk);if(best>=0)out.push({c,score:best,alias:hit});}
   return out.sort((a,b)=>a.score-b.score||a.c.name.localeCompare(b.c.name)).slice(0,30);
 }
-function pickCustomer(name){
-  state.customer=name;
+function pickCustomer(name,isNew){
+  state.customer=name;state.newc=!!isNew;
   const rec=(load('recent')||[]).filter(n=>n!==name);rec.unshift(name);save('recent',rec.slice(0,8));
   $('custSearch').value='';$('custList').hidden=true;persist();renderAll();
 }
 function renderCustomers(){
   const picked=!!state.customer;
   $('custPicked').hidden=!picked;$('custSearch').hidden=picked;
-  if(picked){$('custName').textContent=state.customer;$('custList').hidden=true;}
+  if(picked){const isNew=LISTS.customers.length&&!LISTS.customers.some(c=>c.name===state.customer);
+    $('custName').textContent=(isNew?'🆕 ':'')+state.customer;$('custList').hidden=true;}
 }
 function renderDrop(){
   const box=$('custList'),q=$('custSearch').value.trim();box.innerHTML='';
@@ -302,12 +305,18 @@ function renderDrop(){
     box.insertAdjacentHTML('beforeend','<div class="sub">Recent</div>');rows=rec.map(n=>({c:{name:n}}));
   }else{
     rows=custMatches(q);
-    if(!rows.length){box.innerHTML='<div class="sub">'+(LISTS.customers.length?'No customer found - ask the office to add it in Odoo.':'No customer list yet - check the PIN / internet.')+'</div>';box.hidden=false;return;}
+    if(!rows.length)box.innerHTML='<div class="sub">'+(LISTS.customers.length?'No customer with this name.':'No customer list yet - check the PIN / internet.')+'</div>';
   }
   rows.forEach(r=>{const b=document.createElement('button');b.textContent=r.c.name;
     if(r.alias)b.insertAdjacentHTML('beforeend','<small>also: '+esc(r.alias)+'</small>');
     b.onmousedown=e=>e.preventDefault();b.onclick=()=>pickCustomer(r.c.name);box.appendChild(b);});
-  box.hidden=false;
+  const nm=q.replace(/\s+/g,' ').trim();
+  if(nm.length>=3&&!LISTS.customers.some(c=>norm(c.name)===norm(nm))){   // a customer who is not in Odoo yet: write the name as typed
+    const b=document.createElement('button');b.className='newc';
+    b.innerHTML='🆕 New customer: <b>'+esc(nm)+'</b><small>Not in Odoo yet - the office adds it (with a Reference) when the order comes in</small>';
+    b.onmousedown=e=>e.preventDefault();b.onclick=()=>{pickCustomer(nm,true);toast('🆕 New customer - check the spelling');};box.appendChild(b);
+  }
+  box.hidden=!box.children.length;
 }
 
 /* ---------- products: product list -> pack (kg / tray…) -> detail (BL-SL…) -> quantity ---------- */
@@ -619,7 +628,7 @@ function renderAll(){renderGroups();renderCustomers();renderLines();renderUsual(
 
 $('custSearch').oninput=renderDrop;$('custSearch').onfocus=renderDrop;
 $('custSearch').onblur=()=>setTimeout(()=>{$('custList').hidden=true;},150);
-$('custChange').onclick=()=>{state.customer=null;persist();renderAll();setTimeout(()=>$('custSearch').focus(),50);};
+$('custChange').onclick=()=>{state.customer=null;state.newc=false;persist();renderAll();setTimeout(()=>$('custSearch').focus(),50);};
 $('po').oninput=e=>{state.po=e.target.value;persist();};
 $('other').oninput=e=>{state.other=e.target.value;persist();renderBar();};
 $('note').oninput=e=>{state.note=e.target.value;persist();};
