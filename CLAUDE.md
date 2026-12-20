@@ -8,11 +8,7 @@ Staff phone app (single `index.html` + `lists.json`, no build), GitHub Pages: de
 Staff type an order (customer, products, qty, notes) and the app sends it as a WhatsApp message to the order groups. The message text must stay in the exact format IAT Orders and wa_app parse.
 
 ## Data flow
-- Customers = Odoo Reference (ref) values: wa_app `/api/qo_names` -> `wa_cloud.py` pushes to Firestore `qo/<sha256("iat-qo|"+PIN)>`; the app reads it behind a PIN. Never expose or log the PIN. Never change the Odoo main name, only ref.
-- Products = Excel `DAta` col D from row 4 (via `excel_products()` in wa_app_server.py); `lists.json` has the fallback names, notes and order_notes presets. A product not in Excel is hidden; an unknown Excel name appears under "More" (`iatq_xl`). Tender is exempt.
-- A typed name not in the list -> "🆕 New customer"; the message customer line becomes "🆕 Name" (IAT Orders never guesses it; wa_app strips the emoji).
-- Local state: localStorage keys `iatq_*` (per-phone history: last order + usual).
-- UI rules from the user: small, ONE column, items one under another, small in-page drop-down (product -> Unit / Type / Packing), −/+ stepper, no auto keyboard. Tender line like "N trays Zaki 400gr"; chicken packing goes in the ( ) note.
+Customer and product lists come from the office apps behind a PIN (never expose or log the PIN; never change the Odoo main name, only the reference). A typed name not in the list becomes "🆕 New customer" and the message customer line becomes "🆕 Name". Per-phone history is kept in localStorage keys `iatq_*`. UI rules from the user: small, ONE column, items one under another, small in-page drop-down, −/+ stepper, no auto keyboard; chicken packing goes in the ( ) note. Full data flow: private repo iat-hub, `docs/apps/phone-apps.md`.
 
 ## Rules (قواعد ثابتة)
 - Before any change read `IAT_APPS_MAP.md` (OneDrive `IAT_backup\`) and open the latest real file; never rely on an old chat or memory. After a change, update its change log (سجل التعديلات) and tell Dergham where the new file goes.
@@ -35,3 +31,4 @@ Any PR that changes how this app works, a rule, a file location or a definition 
 ## Recent changes
 - 2026-12-20: Cleaned the text (stray escape marks, spacing); added "Keep this file current" and this log.
 - 2026-12-20: Added the "Read first" pointer to the private iat-hub repo (map of all apps).
+- 2026-12-20: Internal details (paths, backend names, PIN scheme) moved to the private iat-hub; this file keeps only generic text.
