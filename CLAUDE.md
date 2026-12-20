@@ -1,5 +1,7 @@
 # CLAUDE.md — iat-quick-order (IAT Quick Order)
 
+> **Read first:** the private repo `derghamz88-blip/iat-hub` (CLAUDE.md there) is the entry point and full map of all IAT apps; then come back here.
+
 Staff phone app (single `index.html` + `lists.json`, no build), GitHub Pages: derghamz88-blip.github.io/iat-quick-order/. In production since 2026-12-05. A copy lives on OneDrive `IAT_Quick_Order`. Live on merge.
 
 ## What it does
@@ -32,3 +34,4 @@ Any PR that changes how this app works, a rule, a file location or a definition 
 
 ## Recent changes
 - 2026-12-20: Cleaned the text (stray escape marks, spacing); added "Keep this file current" and this log.
+- 2026-12-20: Added the "Read first" pointer to the private iat-hub repo (map of all apps).
